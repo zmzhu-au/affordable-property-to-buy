@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>affordable property to buy</title>
+<meta name="description" content="悉尼三个价位段 suburb 短名单：2 房公寓 $600k–$900k、3 房 townhouse/villa $1.2M–$1.6M、3 房 house $1.7M–$2.0M。在售套数、均价、2024–2026 年走势与离高点折价、生活与学校点评。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#f4f6f5; --surface:#ffffff; --surface2:#eef2f0; --ink:#15211d; --muted:#5a6a64;
+  --line:#dbe3df; --accent:#0d6e5a; --accent-ink:#ffffff; --accent-soft:#e2f0eb;
+  --bargain:#0d7a3f; --bargain-soft:#e3f3e8; --peak:#9a6a12; --peak-soft:#f7ecd4;
+  --warn:#8a5a10; --warn-soft:#fbf3df; --shadow:0 1px 3px rgba(21,33,29,.08),0 6px 20px rgba(21,33,29,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101614; --surface:#18201d; --surface2:#1e2824; --ink:#e8efec; --muted:#9db0a8;
+    --line:#2b3833; --accent:#2ea88a; --accent-ink:#0b1512; --accent-soft:#17332b;
+    --bargain:#4cc38a; --bargain-soft:#16301f; --peak:#e0b45c; --peak-soft:#332a14;
+    --warn:#e0b45c; --warn-soft:#2e2712; --shadow:0 1px 3px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 64px}
+h1,h2,h3{font-family:"Noto Serif SC","Noto Sans SC",serif;line-height:1.3}
+.num{font-variant-numeric:tabular-nums}
+
+/* intro */
+.intro{padding:28px 0 8px}
+.intro .date{color:var(--muted);font-size:.9rem;margin:0 0 6px}
+.intro h1{font-size:clamp(1.55rem,4.5vw,2.3rem);margin:0 0 10px;font-weight:900}
+.intro p{margin:0 0 10px;max-width:46rem}
+.intro .en{color:var(--muted);font-size:.92rem}
+.bands{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 6px}
+.band{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;
+  text-align:left;cursor:pointer;color:inherit;font:inherit;box-shadow:var(--shadow);min-height:44px}
+.band:hover{border-color:var(--accent)}
+.band .b-name{display:block;font-weight:700;font-size:1.02rem}
+.band .b-price{display:block;font-family:"Noto Serif SC",serif;font-weight:900;font-size:1.35rem;color:var(--accent);margin:2px 0}
+.band .b-stats{display:block;color:var(--muted);font-size:.9rem;line-height:1.55}
+.band .b-stats b{color:var(--ink)}
+.howto{background:var(--accent-soft);border-radius:14px;padding:14px 18px;margin:16px 0 4px;font-size:.95rem}
+.howto p{margin:4px 0}
+.panel .howto{margin:0 0 18px}
+
+/* tabs */
+.tabbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 10px;
+  border-bottom:1px solid var(--line);margin-bottom:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{flex:1 1 0;min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;text-align:center;min-height:52px}
+.tab .t1{display:block;font-weight:700;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab .t2{display:block;color:var(--muted);font-size:.82rem;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tab[aria-selected="true"] .t2{color:var(--accent-ink);opacity:.85}
+
+/* tab sections */
+.panel[hidden]{display:none}
+.panel h2{font-size:clamp(1.3rem,3.5vw,1.7rem);margin:4px 0 8px;font-weight:900}
+.panel .brief{color:var(--muted);margin:0 0 16px;max-width:48rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat .s-label{color:var(--muted);font-size:.85rem}
+.stat .s-value{font-family:"Noto Serif SC",serif;font-weight:900;font-size:1.5rem;line-height:1.25}
+.stat .s-sub{color:var(--muted);font-size:.85rem;line-height:1.5}
+.takeaways{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:0 0 22px}
+.takeaways h3{margin:0 0 8px;font-size:1.05rem}
+.takeaways ul{margin:0;padding-left:1.2em}
+.takeaways li{margin:6px 0}
+
+/* controls */
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.controls .c-label{color:var(--muted);font-size:.9rem;margin-right:2px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+  padding:8px 14px;cursor:pointer;font:inherit;font-size:.92rem;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+
+/* cards */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+.card-head{display:flex;gap:12px;align-items:flex-start}
+.rank{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);
+  font-family:"Noto Serif SC",serif;font-weight:900;font-size:1.15rem;display:flex;align-items:center;justify-content:center}
+.card.top3 .rank{background:var(--accent);color:var(--accent-ink)}
+.card h3{margin:0;font-size:1.28rem;font-weight:900}
+.card h3 .pc{color:var(--muted);font-size:.95rem;font-weight:700;margin-left:6px}
+.tagline{color:var(--accent);font-weight:700;margin:1px 0 0;font-size:.97rem}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 6px}
+.metric{background:var(--surface2);border-radius:10px;padding:8px 10px;min-width:0}
+.metric .m-label{color:var(--muted);font-size:.76rem;line-height:1.35}
+.metric .m-value{font-weight:900;font-size:1.06rem;line-height:1.35;white-space:nowrap}
+.metric .m-sub{color:var(--muted);font-size:.76rem;line-height:1.35}
+.offpeak-neg{color:var(--bargain)}
+.offpeak-zero{color:var(--peak)}
+.trend{display:flex;align-items:center;gap:12px;margin:10px 0 4px;flex-wrap:wrap}
+.trend svg{flex:0 0 auto}
+.trend .t-text{font-size:.88rem;color:var(--muted);line-height:1.55;flex:1 1 180px;min-width:0}
+.trend .t-text b{color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}
+.tag-chip{background:var(--surface2);border:1px solid var(--line);border-radius:999px;
+  padding:3px 10px;font-size:.82rem;color:var(--muted)}
+.tag-chip.lowrise{background:var(--bargain-soft);border-color:transparent;color:var(--bargain);font-weight:700}
+.card p{margin:10px 0 0;font-size:.96rem}
+.card p .p-label{font-weight:700}
+.caveat{background:var(--warn-soft);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.9rem}
+.caveat .p-label{color:var(--warn);font-weight:700}
+
+/* collapsibles */
+details.fold{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:16px 0 0}
+details.fold summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:1.02rem;min-height:44px;list-style:none}
+details.fold summary::-webkit-details-marker{display:none}
+details.fold summary::after{content:"＋";float:right;color:var(--accent);font-weight:900}
+details.fold[open] summary::after{content:"－"}
+.fold-body{padding:0 20px 18px}
+.fold-body p{margin:8px 0}
+.fold-body ul{margin:6px 0;padding-left:1.2em}
+.fold-body li{margin:6px 0}
+.fold-body h4{margin:16px 0 4px;font-size:.98rem}
+
+/* tables */
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:700;white-space:nowrap}
+td.num,th.num{text-align:right}
+tr:last-child td{border-bottom:none}
+
+.method{margin-top:28px;color:var(--muted);font-size:.9rem}
+.method h3{color:var(--ink);font-size:1.05rem;margin:0 0 8px}
+.method li{margin:6px 0}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+
+@media (max-width:820px){
+  .bands{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .metrics{grid-template-columns:1fr 1fr}
+  .tab{padding:8px 4px}
+  .tab .t1{font-size:.86rem;white-space:normal}
+  .tab .t2{font-size:.72rem;white-space:normal;line-height:1.4}
+  /* tables become stacked rows */
+  .table-wrap{overflow-x:visible}
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 10px}
+  td{border-bottom:none;padding:3px 0;display:flex;justify-content:space-between;gap:16px;text-align:right}
+  td::before{content:attr(data-label);color:var(--muted);text-align:left;flex:0 0 auto}
+  td:first-child{font-weight:700;font-size:.98rem}
+  td:first-child::before{content:""}
+  td.verdict-cell{display:block;text-align:left;color:var(--muted)}
+  td.verdict-cell::before{content:""}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="intro">
+  <p class="date">研究日期：2026 年 12 月 17 日 · 全悉尼 · 先列区，不列具体房源</p>
+  <h1>affordable property to buy</h1>
+  <p>三个价位段、三个标签页。每个区给出当前符合条件的在售套数、平均要价、2024–2026 年价格走势（2024 年中位数 → 最高点 → 2026 年中位数，及<strong>离高点跌了多少</strong>——跌得越多，同样的钱买到的价值越高），以及生活、学校和交通点评。排名以生活/学校/配套优先，其次是折价信号、库存深度和价值。</p>
+  <p class="en">Sydney suburbs across three price bands, ranked by lifestyle, schools and transport — with current stock, average asking prices and 2024–2026 price trends. Suburbs first, no individual listings.</p>
+
+  <div class="bands" role="group" aria-label="三个价位段">
+    <button class="band" data-goto="0">
+      <span class="b-name">① 2 房公寓 · 带车位</span>
+      <span class="b-price num">$600k–$900k</span>
+      <span class="b-stats">偏好低层步梯楼，不要高层塔楼<br>核实 <b>861 套</b> · 均价 <b>约 $740,000</b><br>短名单 15 区均价约 $728,000</span>
+    </button>
+    <button class="band" data-goto="1">
+      <span class="b-name">② 3 房+ Townhouse / Villa</span>
+      <span class="b-price num">$1.2M–$1.6M</span>
+      <span class="b-stats">3 房及以上<br>核实 <b>165 套</b>（73 区）· 均价 <b>约 $1,367,567</b><br>严格在区间内 156 套</span>
+    </button>
+    <button class="band" data-goto="2">
+      <span class="b-name">③ 3 房+ House</span>
+      <span class="b-price num">$1.7M–$2.0M</span>
+      <span class="b-stats">独立屋 / 半独立屋，3 房及以上<br>核实 <b>377 套</b>（133 区）· 均价 <b>约 $1,832,000</b><br>短名单 15 区均价约 $1,844,000</span>
+    </button>
+  </div>
+
+  <div class="howto">
+    <p><strong>怎么看「离高点」：</strong>2026 年中位数 vs 该区 2024–2026 年最高年度中位数。0% = 正在这三年高位；−10% = 比高点便宜一成，是「捡便宜」信号。窗口短了，多数折价读数比旧的 2021–2026 窗口小（例如 Mortlake 从 −21.5% 变成 −4.2%、Kingsgrove 从 −20.4% 变成 −0.9%）。中位数会受成交结构影响，数据薄的区已逐个标注「只能当参考」。</p>
+    <p><strong>学校与通勤：</strong>Strathfield 是内西区主要铁路枢纽（T1/T2/T9），离它一站或一程短火车/巴士的区都已标明；远区通勤时间明显更长。精英校如 Hornsby Girls、James Ruse、Baulkham Hills High 靠考试入读，不靠地址。</p>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="价位段标签">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-0" aria-selected="true" aria-controls="panel-0">
+      <span class="t1">2 房公寓</span><span class="t2 num">$600k–$900k · 带车位</span>
+    </button>
+    <button class="tab" role="tab" id="tab-1" aria-selected="false" aria-controls="panel-1">
+      <span class="t1">Townhouse / Villa</span><span class="t2 num">3 房+ · $1.2M–$1.6M</span>
+    </button>
+    <button class="tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2">
+      <span class="t1">House</span><span class="t2 num">3 房+ · $1.7M–$2.0M</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ TAB 1 ============ -->
+<section class="panel" id="panel-0" role="tabpanel" aria-labelledby="tab-0">
+  <h2>2 房公寓 · 至少 1 个车位 · $600k–$900k</h2>
+  <p class="brief">偏好低层步梯楼（2–3 层），不要高层塔楼。下限从 $700k 降到 $600k 后重新核查（查了 157 个区）；走势改用 2024–2026 窗口。</p>
+  <div class="stats">
+    <div class="stat"><div class="s-label">核实符合房源</div><div class="s-value num">861 套</div><div class="s-sub">查了 157 个区；旧 $700k–$900k 区间 464 套（Hornsby 68 套是上限样本，见保留意见）</div></div>
+    <div class="stat"><div class="s-label">全部均价</div><div class="s-value num">~$740,000</div><div class="s-sub">按套数加权，n=861</div></div>
+    <div class="stat"><div class="s-label">短名单 15 区均价</div><div class="s-value num">~$728,000</div><div class="s-sub">按套数加权，n=324</div></div>
+    <div class="stat"><div class="s-label">悉尼单位中位数</div><div class="s-value num">$890,000</div><div class="s-sub">这个价位段现在在市场中部，不再是底部</div></div>
+  </div>
+  <div class="takeaways">
+    <h3>要点</h3>
+    <ul>
+      <li><strong>下限多出的 $100k 让库存约翻倍</strong>（464 → 861 套）。新增库存多在 $600k–$700k 那档——Hornsby、Carlingford、Waitara、Baulkham Hills、Epping、Lidcombe、Strathfield、Hurstville 和 Parramatta 计数都上了两位数，多是塔楼和 $600k–$700k 步梯楼。</li>
+      <li><strong>新窗口下折价信号薄：</strong>只有少数区明显低于 2024–2026 高点且有房可买。可信折价最深：Pymble −12.2%（6 套）、Eastwood −11.9%（9 套）、North Strathfield −8.7%（5 套）、Sydney Olympic Park −8.6%（5 套）、Croydon −8.0%（4 套）、Burwood −7.7%（5 套）、Rosebery −6.5%（8 套）、Tallawong −6.2%（3 套）。最大的读数——Dural −26.3%（4 套，全在一个新小区，数据薄）、Thornleigh −22.4%（3 套，数据薄）、Oran Park −20.9%（1 套，最弱计数，结构变化）、South Wentworthville −15.0%（4 套，villa 结构假象）、Marsden Park −12.8%（1 套，新建结构变化）——不是证实的价格下跌。其余多数正好在 2024–2026 高位。</li>
+      <li><strong>低层的难题没变，且在这个价位更尖锐：</strong>库存最深的区（Hornsby 68、Carlingford 38、Waitara 38、Baulkham Hills 31、Epping 26、Lidcombe 26、Strathfield 25、Gladesville 24）多数以中高层交付。真正的 2–3 层步梯楼集中在 Eastwood、Gladesville、Penshurst、Belmore、Kingsgrove、Croydon Park、Eastlakes、Parramatta 和 North Parramatta，以及 Hornsby、Strathfield、Epping、Hurstville、Rockdale、Ashfield、Burwood 和 Campsie 的局部口袋。</li>
+      <li><strong>学校与通勤：</strong>Strathfield 本身是枢纽；Homebush、Lidcombe 和 Parramatta 一程直达火车保持通勤短。北区、南边和西边离内西区较远（精英校 Hornsby Girls、James Ruse、Baulkham Hills High、Penrith High 靠考试入读，是那边的上行）。</li>
+      <li><strong>Hornsby 计数保留：</strong>68 套由跨度长达约 10 个月的多次抓取拼成，部分可能已售——当上限样本看。861 套总数带同一保留，扎实下限更低，差额集中在 Hornsby、幅度未知。</li>
+    </ul>
+  </div>
+  <div class="controls" data-controls="0">
+    <span class="c-label">排序</span>
+    <button class="chip" data-sort="rank" aria-pressed="true">推荐排名</button>
+    <button class="chip" data-sort="offpeak" aria-pressed="false">离高点跌幅大→小</button>
+    <button class="chip" data-sort="avg" aria-pressed="false">均价低→高</button>
+    <button class="chip" data-sort="count" aria-pressed="false">在售套数多→少</button>
+  </div>
+  <div class="cards" id="cards-0"></div>
+
+  <details class="fold">
+    <summary>荣誉提名（未进前 15）</summary>
+    <div class="fold-body"><ul>
+      <li><strong>Homebush 2140</strong>（17 套，均价 $715,882）— 内西区附近均价最便宜，但多为塔楼。$700k–$900k 轮排第 6。</li>
+      <li><strong>Kogarah 2217</strong>（8 套，均价 $692,313）— St George 学校/就业组合最强（St George Girls 精英、TAFE、医院区），预算顶端。上一轮排第 9。</li>
+      <li><strong>North Strathfield 2137</strong>（5 套，均价 $761,000，离高点 −8.7%）— 新窗口下真实折价，紧邻 Strathfield，但只有塔楼。上一轮排第 11。</li>
+      <li><strong>Miranda 2228</strong>（8 套，均价 $746,438）— Shire 选择最深，Westfield + T4 + 海滩，市场最平（2024 年以来 +1.2%）。上一轮排第 12。</li>
+      <li><strong>Mortlake 2137</strong>（5 套，均价 $819,000，−4.2%）— 旧 2021–2026 窗口是 −21.5%；新窗口下折价基本蒸发。中层现代楼，火车可达性最弱，均价最贵。上一轮排第 13。</li>
+      <li><strong>Kingsgrove 2208</strong>（3 套，均价 $741,667，−0.9%）— 旧窗口 −20.4%；现在基本在高位。低层步梯楼，本组学校组合最好（Kingsgrove High / North High 资优班，Sydney Technical 在附近）。上一轮排第 14。</li>
+      <li><strong>Belmore 2192</strong>（6 套，均价 $697,250）— 低层入门最便宜，真正的步梯砖楼，区内两所中学。上一轮排第 15。</li>
+      <li><strong>Ryde 2112</strong>（19 套，均价 $760,000，−2.0%）— Ryde 组深库存均价最便宜，Top Ryde City 和河畔步道；偏塔楼。</li>
+      <li><strong>Waitara 2077</strong>（38 套，均价 $753,000）— 北区并列最深，Westfield Hornsby 和 T1 火车，但偏塔楼。</li>
+      <li><strong>Asquith 2077</strong>（18 套，均价 $721,000）— 本地公立中学组合好（Asquith Boys + Asquith Girls）；中层，不是真步梯楼。</li>
+      <li><strong>Macquarie Park 2113</strong>（18 套，均价 $803,000）— 全是高层塔楼。</li>
+      <li><strong>Meadowbank 2114</strong>（11 套，均价 $740,000）— 河畔 + 渡轮，TAFE 在附近，Marsden High 相邻；在高位，楼型混合。</li>
+      <li><strong>Croydon Park 2133</strong>（6 套，均价 $756,333）— 内西区组低层深度最好；只有巴士。</li>
+      <li><strong>Eastlakes 2018</strong>（5 套，均价 $740,000）— 真正低层入门最便宜，strata 很低；只有巴士，飞机噪音。</li>
+      <li><strong>Croydon 2132</strong>（4 套，均价 $792,000，−8.0%）— 折价 + 低层，库存薄。</li>
+      <li><strong>Canterbury 2193</strong>（9 套，均价 $731,167）— 本组均价最便宜，几乎全是塔楼。</li>
+      <li><strong>Bankstown 2200</strong>（9 套，均价 $625,156）— 全搜索均价最便宜，大型枢纽，有步梯楼口袋。</li>
+      <li><strong>Penrith 2750</strong>（8 套，均价 $642,688）— 外西均价最便宜，真枢纽（Westfield、T1、Nepean Hospital、WSU、Penrith High 精英）；Thornton 中层小区房源，不是步梯楼。</li>
+      <li><strong>Peakhurst 2210</strong>（8 套，均价 $749,063）— 真正低层，安静家庭街；只有巴士。</li>
+      <li><strong>Rosebery 2018</strong>（8 套，均价 $848,000，−6.5%）— 真实折价，但多为中高层小区且预算顶格。</li>
+      <li><strong>Sydney Olympic Park 2127</strong>（5 套，均价 $823,000，−8.6%）— 真实折价，但全是高层塔楼。</li>
+      <li><strong>Pymble 2073</strong>（6 套，均价 $831,000，−12.2%）— 有房可买的第二大可信折价，但预算顶格、库存薄。</li>
+      <li><strong>Dural 2158</strong>（4 套，均价 $846,000，−26.3%）— 全搜索最大的离高点读数，但数据薄（2026 年 18 套成交），4 套全在一个新小区，价格部分来自约 8 个月前的楼书；核实。</li>
+      <li><strong>North Parramatta 2151</strong>（4 套，均价 $605,613）— Parramatta 组均价最便宜，低层步梯楼为主，Light Rail。</li>
+    </ul></div>
+  </details>
+
+  <details class="fold">
+    <summary>筛掉的区 — 及原因</summary>
+    <div class="fold-body">
+      <h4>现在没有（或几乎没有）可核实的区间内房源（32 区）</h4>
+      <ul>
+        <li>北区：Pennant Hills（2 房在区间之下成交）；Belrose（区间内只有退休单位——已排除）；Frenchs Forest（只有 55 岁以上房源；数据集 中位数是假象，不要用）；South Windsor（真 2 房 $550k–$599k，低于区间）。</li>
+        <li>内区：Glebe（唯一区间内候选 12 月 12 日拍卖，结果未知；2 房中位数 $1.325m）；Redfern（只有 3 套单位在售；2 房中位数 $1.0625m）；Hurlstone Park（代理称 7 套在售 2 房，但摘要未确认区间内价格+车位——需实地浏览器核查，不要放弃）；Strathfield South（2 房市场 $575k–$655k，低于区间）。</li>
+        <li>南边：Beverly Hills（无可核实区间内房源）；Blakehurst（看到的两套区间内房源都显示已售，2026 年 9/10 月；第三套 under offer）。</li>
+        <li>西南：Bradbury（2 房市场 $380–475k，低于区间）；Fairfield Heights（唯一单位 $550–580k）；Glenfield（<strong>0 套单位在售</strong>——上一轮唯一房源已售；区间内只有 townhouse/villa）；Ingleburn、Lurnea、Macquarie Fields（区间内只有 townhouse/villa）；Minto（单位 $360–429k）；Picton（单位低于区间；区间内只有 villa）；Rosemeadow（完全没有在售 2 房单位）；Tahmoor（REA 称 0 套单位在售）；Wetherill Park（<strong>完全没有 2 房单位在售</strong>——和上一轮一样）。</li>
+        <li>Parramatta 簇：Greystanes（单位库存薄，多为 $1M+ house）；Kellyville Ridge（2 房市场 $470k–$580k——区间内买会多付）。</li>
+        <li>外西：Ropes Crossing、Werrington（2 房市场 $340k–$599k，低于区间）；South Penrith、Plumpton、Blaxland（完全没有在售 2 房）；Quakers Hill（0 核实——9 月的旧候选需实地浏览器复查）；Katoomba（2 房市场 $509k–$595k，低于区间）；Emu Plains（上一轮的唯一房源无法再确认——所有抓取都是 2026 年 3–4 月）；Cambridge Park（0 明确 + 1 套边界 $650k–$700k villa，7 月旧快照，可能是 55 岁以上）。</li>
+      </ul>
+      <h4>低于区间市场 — $600k–$900k 买 2 房会多付</h4>
+      <p>Kellyville Ridge、South Windsor、Pennant Hills、Strathfield South、Minto、Wetherill Park 单位、Katoomba、Ropes Crossing、Werrington，以及 2026 年单位中位数低于 $600,000 的 26 区多数（Auburn、Granville、Liverpool、Fairfield、Cabramatta、Blacktown、Mount Druitt、Wentworthville 等——本轮未系统核查；Campbelltown 只抽查）。</p>
+      <h4>有房源，但多为高层塔楼（不符合低层偏好）</h4>
+      <p>Mascot（14）、Waterloo（9）、Turrella（7）、Sydney Olympic Park（5）、Macquarie Park（18）、North Ryde（15）、Waitara（38）、Lidcombe（26）、Canterbury（9）、Homebush（17）、Carlingford（38）。这些区的步梯楼要专门盯——见各区点评。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ============ TAB 2 ============ -->
+<section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" hidden>
+  <h2>3 房及以上 Townhouse / Villa · $1.2M–$1.6M</h2>
+  <p class="brief">上限从 $1.3M → $1.4M → $1.6M 逐步放宽后重新核查。走势改用 2024–2026 窗口，短名单按新折价信号重新排名（Matraville 第 12 → 5、Oatley 11 → 6、Panania 14 → 7、Norwest 15 → 8；Kirrawee、Epping、Hornsby 等在高位的区后移）。† = 端点触及（报价区间只在端点碰到本区间，中点在区间外）。</p>
+  <div class="howto">
+    <p><strong>为何「2026 单位中位数」（中间价）比「平均要价」（均价）低那么多：</strong>中间价是整个区所有公寓的成交中位数，包括一房、两房小户型，都是已经成交的价；而均价只算现在挂牌的 3 房及以上 townhouse/villa 的要价。Townhouse 在数据里算在公寓（unit）里：NSW Valuer General 的数据只分 house 和 unit 两类，townhouse/villa 是分契式产权（strata），跟公寓归在同一类，没有单独的 townhouse 中位数。所以中间价比均价低很多是正常的；看 3 房及以上 townhouse/villa 该花多少钱，要看均价那个数，中间价只是用来算走势和折价（离高点）的参考。</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="s-label">核实符合房源</div><div class="s-value num">165 套</div><div class="s-sub">73 个区有房源；严格在区间内 156 套，端点触及 9 套†</div></div>
+    <div class="stat"><div class="s-label">全部均价</div><div class="s-value num">~$1,367,567</div><div class="s-sub">n=165；严格在区间内约 $1,367,298</div></div>
+    <div class="stat"><div class="s-label">旧区间对比</div><div class="s-value num">65 → 165 套</div><div class="s-sub">$1.2M–$1.4M 时 65 套、均价约 $1,282,000；最初 $1.2M–$1.3M 只有 24 套</div></div>
+    <div class="stat"><div class="s-label">地区分布</div><div class="s-value num">北 61 · 南 50</div><div class="s-sub">内区+东区 28（最贵，均价约 $1,427,571）；西南 22（最便宜，约 $1,304,863）；西边只有 4</div></div>
+  </div>
+  <div class="takeaways">
+    <h3>要点</h3>
+    <ul>
+      <li><strong>$1.4M–$1.6M 那档让库存翻倍多</strong>（65 → 165），打开了 Hills（Baulkham Hills 8、Castle Hill 6、Dundas Valley 5、Norwest 4）、Strathfield 周边内西环（Strathfield 3、Concord 2、Lidcombe 2）和 Shire 的 $1.4M+ 档（Miranda 6、Sylvania 3、Woolooware 3）。下北岸只有 1 套（Mosman），北海滩只有 1 套（Dee Why）；Lane Cove 以东全是 $1.65M+ 或无价格。</li>
+      <li><strong>折价信号比 $1.2M–$1.4M 时好得多：</strong>短名单 15 区里 11 区低于 2024–2026 高点（全单位中位数口径）——Matraville −10.1%、Panania −9.0%、Oatley −8.4%、Norwest −7.9%、Kirrawee −4.8%、Dundas Valley −4.4%、Baulkham Hills −4.3%、Castle Hill −2.9%、Kellyville −0.4%、Miranda −0.4%、Epping −0.2%。Norwest 的信号在新窗口下大幅缩小（旧读数比 2021 年高点低 20.6%，现在比 2025 年高点低 7.9%），Matraville 现在是短名单最大。全程保留的保留意见：离高点是全单位中位数，不是 townhouse 价格，完整表里最大读数（Thornleigh −22.4%、Oran Park −20.9%、Heathcote −16.6%、Alexandria −12.5%、Pymble −12.2%）落在薄或变化中的单位结构上——当信号看，不是证实的 townhouse 折价。</li>
+      <li><strong>这个价位段买什么：</strong>$1.2M–$1.3M 买较旧/较小 3 房 townhouse；$1.4M–$1.6M 买较大/较新 4 房——Edmondson Park 全新 4 房（$1,425,000 / $1,550,000）、Condell Park 4 房（约 $1.5M）、Bella Vista、Castle Hill、Norwest、Kellyville 的 4 房，以及 Botany（$1,550,000）和 Enfield（199m²，$1,490,000）的顶端。</li>
+      <li><strong>学校与通勤：</strong>Strathfield 本身不用通勤（3 套，$1,380,000–$1,570,000）；Homebush（1 站）、Concord / Lidcombe（直达火车约 10–20 分钟）和 Enfield / Strathfield South / Ashfield（短巴士/火车）次之。Hills、Shire 和西南口袋火车去 Strathfield 50–75 分钟。精英校：Baulkham Hills High、Hornsby Girls、Epping Boys/Girls、James Ruse（Carlingford）、Caringbah High、Hurlstone Agricultural（Glenfield，不在本区间）——全靠考试，不靠地址。</li>
+      <li><strong>西边基本没货：</strong>Parramatta 以西 townhouse 几乎全在 $1.05M 以下封顶，这个价位段在那里买的是 house（见标签③）。</li>
+    </ul>
+  </div>
+  <div class="controls" data-controls="1">
+    <span class="c-label">排序</span>
+    <button class="chip" data-sort="rank" aria-pressed="true">推荐排名</button>
+    <button class="chip" data-sort="offpeak" aria-pressed="false">离高点跌幅大→小</button>
+    <button class="chip" data-sort="avg" aria-pressed="false">均价低→高</button>
+    <button class="chip" data-sort="count" aria-pressed="false">在售套数多→少</button>
+  </div>
+  <div class="cards" id="cards-1"></div>
+
+  <details class="fold">
+    <summary>全部 73 个有房源的区（完整表）</summary>
+    <div class="fold-body">
+      <p>中位数是全单位中位数（不是 townhouse 专用），来自 NSW Valuer General 数据集，2026 年 12 月 12 日刷新；2026 年是部分年（至约 2026 年 11 月）。走势列用 2024–2026 窗口（2024 年中位数、高点 = 2024/2025/2026 最高、2024→2026 变化、离该高点）。† = 端点触及房源。数据薄标记（2024–2026 单位成交）：Pagewood（10/17/11 套）、Panania（18/23/14）、Sylvania Waters（22/8/12——2025 年单位中位数为空，低于 10 套发布门槛；其 2024→2026 用 2024 和 2026 中位数）、Bella Vista（2026 年 12 套）、Dundas Valley（23/22/19）、Oatlands（2026 年 17 套）、Strathfield South（2026 年 19 套）、Cherrybrook（28/32/25）。这些区的高点靠少数成交、单位结构逐年可变——离高点当信号看，不是证实的折价。</p>
+      <div class="table-wrap"><table id="table-t2full"></table></div>
+      <p><strong>总计（脚本核实）：165 套，73 区，总额 $225,648,499，均价约 $1,367,567。</strong>严格在区间内 156 套，总额 $213,298,499，均价约 $1,367,298。端点触及 9 套，总额 $12,350,000（Box Hill $1,175,000；Castle Hill $1,650,000；Baulkham Hills $1,150,000；Botany $1,600,000；Pagewood $1,650,000；Alexandria $1,650,000；Condell Park $1,150,000；Padstow $1,150,000；Casula $1,175,000）。</p>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>Duplex 备选池（需求只要 townhouse/villa — 不计入总数）</summary>
+    <div class="fold-body">
+      <p><strong>18 套 duplex/semi-detached，均价约 $1,313,278</strong>（总额 $23,639,000）——和 townhouse 均价几乎一样，所以 duplex 在这个价位段不是更便宜的替代：</p>
+      <ul>
+        <li>北区 3 套（Asquith semi 中点 $1,370,000；Castle Hill semi $1,200,000；Mount Colah semi 中点 $1,275,000），总额 $3,845,000。</li>
+        <li>内区+东区 2 套（Ashfield semi $1,500,000；Arncliffe semi 报价 $1,550,000），总额 $3,050,000。</li>
+        <li>西南 11 套（均价 $1,304,455，总额 $14,349,000）：Chipping Norton 2 套（中点 $1,345,000 / $1,245,000）+ 1 套 2026 年 4 月旧 4 房 $1,280,000；Moorebank 2；Padstow 1；Revesby 1；Beverly Hills 1（$1,470,000 拍卖报价）；Fairfield Heights 1 对；Lurnea 1；Canley Heights 1 semi。另有一套 Milperra 3 房 duplex 无价格，未计入。</li>
+        <li>南区 2 套（Chipping Norton 5 房 duplex $1,195,000；Bass Hill 4 房 duplex $1,200,000，12 月 19 日拍卖），总额 $2,395,000。</li>
+        <li>西边：无确认。</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>筛掉的区 — 及原因</summary>
+    <div class="fold-body">
+      <h4>北岸 / 北海滩 / Hills（区间内无房源）</h4>
+      <p>Pennant Hills（$1.85–1.95M）、Turramurra（$2.25M+）、Lindfield（$2.1M+）、Killara（$2.6M+）、Chatswood（$1.85M）、Artarmon（$2.2M）、Cammeray（$1.9M+）、Crows Nest（$3.85M）、Roseville（$2.6M+）、Freshwater（$2.0–2.1M）、Narrabeen（$2.25M+）、Seaforth（$1.95M，现报价 $2.1M）、Balgowlah（报价 $1.7M）、Lane Cove（$2.2M+）、Manly / Manly Vale（$1.65–1.75M 起）、St Leonards（$2.3M+）、North Sydney（无在售带价 3 房 townhouse）、McMahons Point（$2–3.2M）、Putney（$4.8M）、Wollstonecraft（报价 $1.85–1.9M）。Normanhurst 和 West Pennant Hills 只有旧的区间内记录。Lane Cove 有一套 $1.55M 报价 3 房类型未核实——标记实地浏览器核查。</p>
+      <h4>内区 / 东区（多为 $1.4M–$3M+ 或无 townhouse 库存）</h4>
+      <p>Burwood 的 $1.5M townhouse <strong>12 月 12 日以 $1,601,000 售出</strong>；Russell Lea 的 $1,539,000 townhouse 价格撤为「Contact Agent」；Concord West 的 $1.5M townhouse 11 月 30 日售出；Mascot 的 $1,275,000 报价 townhouse 已不可得；Cabarita 唯一在售 townhouse $3.5M–$3.7M（上一轮的「$1,390,000」是 2013 年成交价）；Mortlake、Rhodes、Wentworth Point、Auburn、Kensington / Kingsford、Randwick、Dulwich Hill、Redfern、Coogee、Croydon、Drummoyne、Newtown、Tempe、Arncliffe——无在售区间内 townhouse。Haymarket、Eastgardens、Waterloo 完全没有 townhouse 库存。</p>
+      <h4>西边（townhouse 是 $1.2M 以下产品 — 这个价位段买 house）</h4>
+      <p>Parramatta、Blacktown、Seven Hills、Quakers Hill、Schofields、Tallawong、Marsden Park、Riverstone、Penrith、St Marys、Kingswood、Werrington、Glenmore Park、Cranebrook、Jordan Springs、Blaxland、Glenbrook、Emu Plains、South Penrith、Bligh Park、Rooty Hill、South Granville、Chester Hill、North Richmond、Oxley Park、North Rocks、North Parramatta、Westmead、Wentworthville、Merrylands、Granville、Guildford、Auburn、Berala、Regents Park、Yagoona、Winston Hills、Greystanes、Pemulwuy、Girraween（近失房源 10 月 31 日以 $920,000 售出）、Northmead、Toongabbie、Pendle Hill、Kellyville Ridge、Stanhope Gardens、Glenwood、Parklea、The Ponds、Rouse Hill、St Clair、Erskine Park、Minchinbury、Faulconbridge、Dundas（$1.35–1.4M 那套是 3 房 HOUSE——属于标签③）、Telopea（只有端点触及）、Rydalmere（terrace 2026 年 11 月 5 日以 $1,250,000 售出）、Dundas Valley（旧 view.com.au 那簇已证过期——计入的 5 套是新簇）。</p>
+      <h4>西南（多低于区间）</h4>
+      <p>Bankstown、Punchbowl、Lakemba、Wiley Park、Campsie、Canterbury、Earlwood、Hurlstone Park、Kingsgrove、Narwee、Riverwood、Milperra、Yagoona、Chester Hill、Sefton、Bass Hill、Georges Hall、Liverpool、Prestons、Leppington、Austral、Horningsea Park、Middleton Grange、Carnes Hill、Hoxton Park、Hinchinbrook、Green Valley、Miller、Cartwright、Fairfield、Fairfield East/West、Cabramatta、Canley Heights（Torrens-title 报价降到 $1.1M–$1.15M）、Canley Vale、Carramar、Lansvale、Villawood、Wakeley、Smithfield、Wetherill Park、Bossley Park、Prairiewood、St Johns Park、Campbelltown、Ingleburn、Minto、Leumeah、Ruse、Ambarvale、Bradbury、St Helens Park、Rosemeadow、Airds、Blair Athol、Claymore、Eagle Vale、Kearns、Raby、St Andrews、Bow Bowing、Woodbine、Macquarie Fields、Macquarie Links、Glenfield（尽管本地区铁路最好，无区间内 townhouse）、Camden、Narellan、Narellan Vale、Mount Annan、Harrington Park、Spring Farm、Elderslie、Currans Hill、Smeaton Grange、Catherine Field、Gregory Hills（完全没有 townhouse）、Fairfield Heights、Lurnea、Wattle Grove、Gledswood Hills（上一轮 townhouse 未再找到在售）、Revesby（上一轮端点触及 villa 现 under offer）。</p>
+      <h4>南区（高于区间或只有旧记录）</h4>
+      <p>Cronulla（唯一在售 3 房 townhouse $1,685,000–$1,750,000）、Sutherland、Jannali、Taren Point、Kogarah、Hurstville、Bexley、Kingsgrove、Bardwell Valley / Bardwell Park、Bexley North、Penshurst、Mortdale、Rockdale、Carlton（两套 townhouse 无价格——值得打给代理）、Allawah、Arncliffe、Turrella、Blakehurst、Bass Hill、Belfield、Earlwood、Bangor、Barden Ridge、Como、Bonnet Bay、Illawong、Alfords Point、Burraneer、Dolans Bay、Port Hacking、Lilli Pilli、Grays Point、Woronora、Woronora Heights、Waterfall、Yarrawarrah、Kareela、Kurnell、Greenhills Beach、Lucas Heights、Loftus、Lugarno、Riverwood、Peakhurst Heights、Connells Point、Carss Park、Ramsgate、Dolls Point、Sandringham、Kyeemagh、Banksia、Kogarah Bay——多为 100–330 天前的旧聚合抓取、无 12 月确认，或区间内只有 house/公寓。</p>
+      <h4>低于区间市场 — $1.2M–$1.6M 买 townhouse 会多付</h4>
+      <p>Northmead、St Marys、Schofields、Richmond（无区间内单位——区间内的是 villa/duplex）、Ingleburn、Blacktown、Penrith 和西边/西南大部——本地 2–3 房 townhouse 市场 $700k–$1.05M。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ============ TAB 3 ============ -->
+<section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+  <h2>3 房及以上 House · $1.7M–$2.0M</h2>
+  <p class="brief">独立屋或半独立屋（不是 unit、townhouse、villa），3 房及以上。从 $1.5M–$1.8M 改到 $1.7M–$2.0M 后全面重新核查——是不同的市场，不只是延伸。走势改用 2024–2026 窗口；短名单排名不变（15 区的高点金额和年份与旧窗口相同，离高点不变，只有涨幅列变）。「边界」= 报价只在区间边缘（$1.7M 下限或 $2.0M 上限）触及；「待定」= 拍卖日期已过、无新售出/撤牌证据的拍卖房——计入，但向代理确认实时状态。</p>
+  <div class="stats">
+    <div class="stat"><div class="s-label">核实符合房源</div><div class="s-value num">377 套</div><div class="s-sub">查了 133 个区；旧 $1.5M–$1.8M 区间只有 162 套</div></div>
+    <div class="stat"><div class="s-label">全部均价</div><div class="s-value num">~$1,832,000</div><div class="s-sub">按套数加权，n=377</div></div>
+    <div class="stat"><div class="s-label">短名单 15 区均价</div><div class="s-value num">~$1,844,000</div><div class="s-sub">按套数加权，n=93</div></div>
+    <div class="stat"><div class="s-label">库存最深地区</div><div class="s-value num">134 + 106 套</div><div class="s-sub">Canterbury-Bankstown / St George 一带 134 套，Sutherland Shire 106 套</div></div>
+  </div>
+  <div class="takeaways">
+    <h3>要点</h3>
+    <ul>
+      <li><strong>新区间的库存深得多：</strong>377 套 vs $1.5M–$1.8M 的 162 套。顶端多出的 $200k 打开了整个 Canterbury-Bankstown / St George 一带（该地区 134 套）和 Sutherland Shire（106 套），在那里 $1.7M–$2.0M 现在买的是普通家庭住宅，不只是顶端。</li>
+      <li><strong>折价信号薄但在少数区真实：</strong>有房可买的真正离高点折价最深的是 Kogarah 比 2025 年高点低 13.2%（3 套）、South Hurstville −16.4%（3 套，但总共只有约 5 套 house 在售）、Carlingford −8.6%（4 套）、Normanhurst −8.6%（3 套，全待定）、Parramatta −9.6%（1 套）、Chippendale −10.9%（1 套 terrace）。Glenhaven −15.4% 和 Rosebery −15.7% 纸面深，但只有边界房源/完全没房——折价在中位数里，不在可买库存里。Sans Souci −24.5% 和 Bringelly −46.5% 是数据薄假象，不是折价。其他多数区在 2024–2026 高位或其约 5% 以内（查的 132 区里 96 区）；2024→2026 中位数变化从 −12.9%（Glenhaven）到 +24.0%（Wiley Park），43 区（不含 Bringelly 假象）2026 年低于 2024 年水平——比旧六年窗口软得多，旧窗口下几乎每区都大涨。</li>
+      <li><strong>这个价位段买什么：</strong>多数区正常 3 房市场低于 $1.7M，所以 $1.7M–$2.0M 买 4–5 房、装修过的或最大地块。只有 house 中位数在区间内的区——Kingsgrove（$1.878M）、Padstow（$1.7105M）、Belmore（$1.77M）、Abbotsbury（$1.81M）、Campsie（$1.975M，买较便宜一端）、Baulkham Hills（$1.85M）、Dundas Valley（$1.82M）、Hornsby（$1.776M）——才买得到普通的好家庭住宅。</li>
+      <li><strong>土地分界：</strong>西北和西南家庭区区间内有 550–1,250m² 地块（Baulkham Hills 701–1,267m²、Berowra Heights 764–1,359m²、North Parramatta 696–830m²、Chipping Norton 545–816m²、Peakhurst 538–904m²），新小区 360–600m²（North Kellyville 360–554m²、The Ponds 413–464m²），内城区是 94–252m² 的 terrace/semi，多无停车位。</li>
+      <li><strong>学校与通勤——这个价位段离 Strathfield 都不近：</strong>最近的是 Croydon Park（开车约 15–20 分钟）、Ashfield（开车约 15 分钟，0 套核实房源）、Newtown（火车约 30–40 分钟）和 Canterbury-Bankstown / St George 各区（火车约 30–50 分钟）；西南、Macarthur、Hills 北部和 Blue Mountains 门到门 1–2 小时+。精英校：Hurlstone Agricultural（Glenfield）、Penrith High、James Ruse（Carlingford）、Hornsby Girls、Normanhurst Boys、Baulkham Hills High、Parramatta High、Girraween High（部分精英）、St George Girls、Sydney Technical、Fort Street、Newtown Performing Arts——全靠考试，不靠地址。</li>
+    </ul>
+  </div>
+  <div class="controls" data-controls="2">
+    <span class="c-label">排序</span>
+    <button class="chip" data-sort="rank" aria-pressed="true">推荐排名</button>
+    <button class="chip" data-sort="offpeak" aria-pressed="false">离高点跌幅大→小</button>
+    <button class="chip" data-sort="avg" aria-pressed="false">均价低→高</button>
+    <button class="chip" data-sort="count" aria-pressed="false">在售套数多→少</button>
+  </div>
+  <div class="cards" id="cards-2"></div>
+
+  <details class="fold">
+    <summary>观察名单 — 查过的其他区（一行点评）</summary>
+    <div class="fold-body">
+      <p>Punchbowl 和 Dural 在数据集里（AreaSearch 带后缀名）——此处中位数是数据集推导，纠正先前「不在数据集」的说法。Bringelly 的数据集 中位数是数据薄假象（少数 acreage 成交扭曲每一年——2024 年 $3,740,000、2025 年 $790,900、2026 年 $2,000,000）——其百分比变化无意义。Silverwater 中位数只靠 2026 年 14 套成交（数据薄）。Ultimo 的 2024 年 house 中位数为空（2024 年只有 3 套成交），不显示 2024→2026 变化。† Riverwood：两次地区核查不一致——Canterbury-Bankstown 组找到 1 套（装修 5 房，557m²，在 $1.7M 下限），St George 组找到 0（候选是无报价拍卖加一套 2026 年 8 月以来 $2.0M 的旧 3 房）。此处计 1 套并带此保留；向代理核实。</p>
+      <div class="table-wrap"><table id="table-t3watch"></table></div>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>筛掉的区 — 及原因</summary>
+    <div class="fold-body">
+      <h4>现在没有（或几乎没有）可核实的区间内房源（各 0 套核实）</h4>
+      <p>Belfield 2191、Milperra 2214、St Johns Park 2176、Narwee 2209、Sans Souci 2219、Loftus 2232、Bonnet Bay 2226、Old Toongabbie 2146、Constitution Hill 2145、Mulgoa 2745、Dundas 2117、Mount Colah 2079、Pennant Hills 2120、Asquith 2077、North Narrabeen 2101、Waterloo 2017、Ultimo 2007、Rosebery 2018、Camperdown 2050、Alexandria 2015、Botany 2019、Tempe 2044、Ashfield 2131（Riverwood 2210 是唯一冲突——见观察名单 †）。</p>
+      <h4>低于区间市场 — $1.7M–$2.0M 会多付（买的是本地市场顶端：更大/装修 4–6 房，不是常态）</h4>
+      <p>St Johns Park（中位数 $1.5M）、Milperra（$1.5275M）、Old Toongabbie（$1.451M）、Mulgoa（$1.675M，但低于区间和 $3M+ acreage 两极）、Narwee（$1.545M）、Punchbowl（$1.4725M）、Bass Hill（$1.48M）、Georges Hall（$1.485M）、Lakemba（$1.4875M）、Cabramatta West（$1.465M）、Bossley Park（$1.456M）、Edensor Park（$1.485M）、Riverwood（$1.46M）、Moorebank（$1.5M）、Wentworthville（$1.5M）、Kings Langley（$1.515M）、The Ponds（$1.52M）、Greenacre（$1.531M）、Berala（$1.45M）、Greystanes（$1.47M）、Engadine（$1.55M）、Chipping Norton（$1.55M）、Berowra Heights（$1.55M）。软化例外：Chipping Norton 和 Berowra Heights，这个价位段仍买得到最大地块上的普通好房子。</p>
+      <h4>高于区间市场 — 只买得到最小/最旧的</h4>
+      <p>Carlingford（$2.0375M）、Pennant Hills（$2.0135M）、Normanhurst（$1.847M）、Penshurst（本轮未查——旧区间 0 套）、Asquith（$1.88M）、Kingsgrove（$1.878M）、Beverly Hills（本轮未查——旧区间 5 套）、Kellyville（$1.85M）、Westleigh（$1.975M）、Castle Hill（$2.45M）、Cherrybrook（$2.33M）、Glenhaven（$2.3M）、Dural（无中位数）、Miranda（$2.008M）、Gymea Bay（$2.0275M）、Sylvania（$2.045M）、Caringbah（$2.145M）、Alfords Point（$2.18M）、Marrickville（$2.1M）、Leichhardt（$2.11M）、Redfern（$2.106M）、Petersham（$2.07M）、Croydon Park（$2.1525M）、Hurstville（$2.1445M）、Ashfield（$2.18M）、Alexandria（$2.19M）、Botany（$2.04M）、Rosebery（$2.12M）、Camperdown（$2.1375M）——在 Carlingford、Pennant Hills、Castle Hill、Cherrybrook 和内区，区间内住宅是市场底部（小地块小 3 房，或 94–252m² terrace）；在 Kellyville、Kingsgrove 和 Miranda，这个价位段在中位数以下仍有真选择。</p>
+      <h4>Terrace，不是家庭住宅</h4>
+      <p>Newtown、Erskineville、Chippendale、Redfern、Petersham、Marrickville——区间内唯一的 house 是 108–252m² terrace/semi，多无停车位无院子。计入了（它们是 house），但土地取舍就是全部故事。Waterloo 唯一的 house 是 94m² terrace，拍卖无报价。</p>
+      <h4>按类型或状态排除</h4>
+      <p>区间内定价的 townhouse/villa/duplex 全程排除（例如 Kirrawee 一套 $1.8M–$1.85M 的 5 房 duplex、Dundas Valley 的 duplex、Ermington 一套 $1,800,000 的 5 房 duplex 可能是 semi——标记实地核查、Hornsby $1.7–1.85M 的 townhouse、Erskineville 三套 $1.9M–$2.1M 的 3 房 townhouse）；under-offer、已售、旧记录和询价房源排除；拍卖房只在有报价时计入，内区只在拍卖日期未过时计入；新 house-and-land 套餐记录但不计入（Milperra Riverlands $1,499,900 起、Berowra Heights $1,750,000 起、Pitt Town Riviere $1,726,200–$1,915,000、Norwest、Greystanes、Bringelly Birling Estate）。</p>
+    </div>
+  </details>
+</section>
+
+<section class="method">
+  <h3>方法、来源与保留意见（三个标签页通用）</h3>
+  <ul>
+    <li><strong>数据集筛选：</strong>NSW Valuer General Property Sales Information（经 AreaSearch），531 个 Greater Sydney 区，2021–2026 年中位成交价（house 和 unit 分开）。最新刷新 2026 年 12 月 12 日；2026 年是部分年（成交至约 2026 年 11 月）；某年/类型成交少于 10 套时中位数为空。悉尼典型单位中位数 $890,000、典型 house 中位数 $1,687,500（2026 年 12 月刷新）。标签①筛选 2026 年单位中位数 $600,000–$950,000 的区（157 个）加 Campbelltown 抽查（$598,500）；中位数低于 $600,000 的区未系统核查。标签③有 132 个区 2026 年 house 中位数在 $1.45M–$2.2M；实际查了 133 个区（Riverwood 被两组查过——计一次）。</li>
+    <li><strong>走势窗口（2026 年 12 月 17 日改）：</strong>三个标签页所有走势数字只用 <strong>2024–2026</strong> 窗口——2024 年中位数、2025 年中位数、2026 年中位数，高点 = 三年最高（附年份），2024→2026 变化，离高点 = 2026 年中位数 vs 高点。旧 2021–2026 窗口已替换，旧数字不再沿用（文中提及旧读数处已注明）。数据集本身仍覆盖 2021–2026。标签②③本次只换走势、未做新实时核查，计数和均价不变；标签②短名单按新折价信号重新排名，标签③排名不变。</li>
+    <li><strong>实时核实：</strong>realestate.com.au 和 Domain，2026 年 12 月 17 日由地区工作组核查（标签①六个地区组；标签②另有协调员对账；标签③价格在 view.com.au、Homely、OnTheHouse 和代理站交叉核对）。计数是<strong>核实样本</strong>——显示价格/报价与区间重叠的 distinct 在售房源——不是门户筛选总数：REA 名单页在文本抓取中剥除价格、直接打开返回 HTTP 429；Domain 总数混入 under-offer 房源和周边区、且不同抓取间变化。Under-offer、已售、旧记录和询价房源已排除。报价区间按中点计入均价。计数因此是保守下限（标签① Hornsby 除外，是上限样本）；在两个门户上用区间筛选实地浏览器复查能坐实——标签③尤其 Kellyville、Ermington、Bankstown、Casula、Dundas Valley、Winston Hills、Glenwood、Northmead、Bexley、Jannali、Illawong、Gymea、Caringbah、Grays Point、Botany、Croydon Park、Redfern、Hurstville、Ashfield 和无公开报价的拍卖房。</li>
+    <li><strong>标签①保留意见：</strong>Hornsby 68 套由跨度长达约 10 个月的多次抓取拼成，部分可能已售——上限样本，861 套总数带同一保留。C 组（南边）摘要采样少浮现了 Hurstville、Kogarah、Arncliffe、Brighton-Le-Sands、Sutherland、Miranda 的 $700k–$900k 那档（例如 Kogarah 8 vs 上一轮 13、Sutherland 4 vs 7）——是保守下限，不是库存下跌；那几区上一轮上档计数仍是更好估计，新信息是 $600k–$700k 那档加 Rockdale/Allawah/Bexley/Carlton/Mortdale/Monterey/South Hurstville/Turrella 的新计数。B 组（内区）Ashfield、Mascot、North Strathfield、Rosebery、Sydney Olympic Park、Waterloo、Mortlake 的 $700k–$900k 计数和均价自同日上一轮结转，只新查 $600k–$700k 那档，跨 $700k 的边界报价刻意不重复计；Burwood 是新 5 套样本。几套计入房源靠数周/数月前的摘要抓取——Belfield（140 天前社交帖）、Roselands（178 天抓取）、Yagoona（184 天抓取）、Villawood（价格冲突）、Oran Park（$830k–$913k 冲突区间，车位未确认）、Emu Plains（2026 年 3–4 月抓取）、Quakers Hill（9 月候选）、Parramatta（一套 41 天前抓取）、Dural（价格部分来自约 8 个月前楼书）。依赖任何一套前先核实实时状态。一套计入的 Homebush West 房源在洪泛区。</li>
+    <li><strong>中位数 vs 要价：</strong>2026 年中位数是全户型成交中位数（标签①②为全单位：1 房、2 房、3 房、所有楼型；标签③为全 house：所有卧室数）；均价只针对符合条件的房源。两者分歧大时（例如标签① Northmead：数据集 中位数 $702,500 vs 门户 2 房中位数约 $569k–$600k；Girraween：$938,000 vs 步梯单位 $440k–$520k；Seven Hills：$847,000 vs 约 $625k；Chipping Norton：$950,000 vs 在售 2 房 $585k–$630k。标签② Edmondson Park：单位中位数 $765,000 vs 区间内 townhouse 要价约 $1,312,000；Oran Park：$641,000 vs 约 $1,321,000。标签③ Glenhaven：数据集 中位数 $2,300,000 vs 边界房源区间内均价 $2,025,000；Liverpool 一带中位数 $1.45M–$1.55M vs 区间内均价 $1.76M–$1.87M），要价市场更能说明这个价位段实际买到什么。这条三个标签页都适用，标签②最明显：townhouse/villa 是分契式产权（strata），在 NSW Valuer General 数据里跟公寓同归 unit 一类（数据只分 house 和 unit 两类），没有单独的 townhouse 中位数——所以标签②的中间价（全区所有公寓的成交中位数，含一房、两房小户型）比均价（只算现在挂牌的 3 房及以上 townhouse/villa 要价）低很多是正常的。看该花多少钱看均价，中位数只是算走势和折价的参考。</li>
+    <li><strong>数据集纠正与数据薄：</strong>Dural、Kingswood、Silverwater 其实在数据集里（AreaSearch 带后缀名）——先前「不在数据集」的说法错误，此处走势是数据集推导（Dural −26.3%、Kingswood 2024 年以来 +8.1%、Silverwater −9.1%）。Frenchs Forest 中位数仍是假象（数据集 $1.8M → $670k 摆动）——不要用。Chipping Norton 2024→2026 +42.1% 是结构变化（较大/较新单位主导 2026 年成交），不是价格路径。Oran Park −20.9% 与 REA 单位中位数 $755,000 冲突——多半结构变化。South Wentworthville −15.0% 是 villa 结构假象。Marsden Park −12.8% 多半新建结构变化。数据薄区（成交少或中位数为空，走势 % 谨慎看）：Panania（每年 14–23 套）、Camden（2026 年 12 套）、Canley Heights（2025 年中位数为空）、Dural（2026 年 18 套）、Thornleigh（每年 46–69 套）、Dundas（22–47）、Rydalmere（31–54）、Telopea（31–68）、Warrawee（25–28）、Bligh Park（19–28）、North Richmond（12–34）、Turrella（15–35）、Jannali（40–66）、Narwee（19–35）、Bonnyrigg（15–23）、Bradbury（15–25）、Lurnea（2026 年 21 套）、Narellan（14–21）、Picton（2026 年 13 套）、Rosemeadow（2026 年 13 套）、Tahmoor（2026 年 10 套）、Wetherill Park（2026 年 11 套）、Fairfield Heights（16–24）、Burwood Heights（2024/2025 中位数为空）、Centennial Park（中位数 $950k → $818.5k → $880k 摆动）、Sefton（15–17）、South Granville（11–18）、Chester Hill（15–28）、Leura（12–20）、Springwood（18–29）、Mount Colah（35–59）、Pemulwuy（15–38）、Enfield（31–62）、Croydon（27–72）、Strathfield South（每年 19 套）、Kingsgrove（20–42）、Belfield（25–40）。标签②数据薄标记见其完整表上方；标签③ Silverwater（2026 年 14 套成交）、Ultimo（2024 年中位数为空）见观察名单上方。</li>
+    <li><strong>标签②特别保留：</strong>几个计入房源拍卖已过但仍挂牌（Wahroonga 11 月 28 日、Hornsby 12 月 12 日、Ryde 11 月 21 日和 12 月 12 日、Marsfield 11 月 4 日、North Rocks 12 月 5 日、Macquarie Park 12 月 5 日、Epping 11 月 14 日、Pymble 11 月 10 日、Lidcombe 12 月 13 日改期 12 月 20 日、Pagewood 11 月 28 日、Strathfield 12 月 5 日和 12 日、Ashfield 11 月 28 日、Botany 11 月 28 日、Matraville 12 月 12 日、Monterey 12 月 12 日、Heathcote 12 月 17 日 18:00、Caringbah 11 月 11 日、Sylvania 11 月 28 日、Sylvania Waters 12 月 12 日、Miranda 12 月 16 日、Hillsdale 12 月 17 日 18:30、St Ives 12 月 17 日 18:00、Castle Hill ×2 12 月 17 日 18:00）。因门户仍显示在售且有 upcoming 看房而计为在售，但每套都带保留——依赖任何一套前先核实。<strong>1–2 周后复查大概率有新库存</strong>——几个计入房源可能售出，新房源每周出现。Engadine 是最软计数：5 套里只有 1 套扎实（10 月 7 日挂牌，$1,205,000）；另 4 套是 5–7 月抓取的仅聚合站记录且价格冲突。只算扎实的话全搜索是 161 套，均价约 $1,371,000。Caringbah（扎实子集 5 套，均价 $1,319,000）和 Panania（6 套里 5 套需核实）同警告。Strata 多未显示：最便宜 Lidcombe $438.71/季、Engadine 约 $750/季、Waitara 约 $997/季、Mount Colah $1,100/季、Norwest $1,167/季、Padstow 约 $856–$1,032/季；最高 Heathcote 约 $2,680/季（约 $10,700/年）、Epping 约 $1,856/季、Botany $1,921/季。Baulkham Hills 有一套无 strata 的别墅式 townhouse。55 岁以上/退休库存已排除：Forestville、Cheltenham（「The Gables」）、Wahroonga（Hamilton Residences）、Berowra、South Turramurra、Frenchs Forest 60 岁以上 duplex、Emu Plains 55 岁以上单位。</li>
+    <li><strong>标签②对账：</strong>五个区被两个地区组重复申报；合并数字已去重（五份部分报告朴素总和 195；合并总数 165）。规则：相同计数/均价只计一次；不一致时用更全/更新的一份并标记冲突。Botany 两组同为 3 套 $1,408,000，计一次（+1† $1,600,000）。Matraville 同 3 套，均价差（$1,321,667 vs $1,338,333），计 $1,321,667。Lidcombe 同为 2 套 $1,369,500，计一次。Carlingford 北组 2 套（均价 $1,312,500），西组称 $1,200,000 那套是 275 天前旧抓取；北组该套靠 11 月 28 日更新的 Homely 记录——证据更新，用 2 套，时效争议已标记。Epping 西组 2 套是并集。Castle Hill 北组 6 套更全。Baulkham Hills 北组 8 套更全。Kellyville 西组 5 套更全。Norwest 两组同 4 套，均价差 $25k 中点差，用北组 $1,418,125。Bella Vista 两组同 2 套，均价差因 $1,600,000 房源价格冲突（Homely $1,490,000 vs view.com.au $1,600,000；view.com.au 更新），用北组 $1,525,000。Chipping Norton 南组计 2 套 townhouse，西南组复查发现门户现明确标为 <strong>duplex</strong>，且第二套旧 townhouse 未再找到——标题计 0，移入 duplex 备选池。Condell Park 西南组 3 套是并集。Padstow 南组 0、西南组 2 套，计 2。Panania 南组 6 套用于标题并带突出核实标记；西南组 1 套是子集。Dundas Valley 北组新簇 5 套；西组证明旧簇过期。计 5 套，带旧簇警告。</li>
+    <li><strong>标签②刚关闭的近失：</strong>Burwood $1.3M–$1.43M townhouse 12 月 12 日以 $1,601,000 售出；Girraween $1.19M 报价 10 月 31 日以 $920,000 售出（报价从来不是价格）；Beecroft $1.25M 现 under contract（另一套 $1,375,000 townhouse 在售）；Dundas Valley 旧簇已消失（已售/已租——view.com.au 仍显示三套，旧 feed，需代理核查）；Macquarie Park 12 月 5 日以 $1.25M 售出；Normanhurst 11 月 27 日以 $1.18M 售出；Canley Heights Torrens-title 报价<strong>降</strong>到 $1.1M–$1.15M，仍低于区间；Sans Souci villa 11 月 27 日以 $1.35M 售出；Gymea 两套 $1.3M townhouse 11 月售出。下次扫描标记：Concord（$1.3M–$1.4M townhouse，离 Strathfield 2 站——本区间找到的去 Strathfield 通勤最好）、Hillsdale、Cabarita。</li>
+    <li><strong>标签③向代理核实</strong>（缓存有价、实时页无价，或状态未确认）：Riverwood 两组不一致。北岸：Hornsby Heights 1,530m² 5 房（旧抓取报价 $1,750,000，现 Contact Agent）；Normanhurst 全部三套（拍卖 11 月 28 日、12 月 5 日、12 月 12 日）；Thornleigh 两套（12 月 5 日拍卖）；Mount Colah 3 房 McGrath 挂牌 + 三套无价 house；Pennant Hills 4 房 Contact Agent；Asquith 3 房（749m²，2026 年 9 月挂牌，Domain 估价中心 $1.86M）；North Narrabeen 1,094m² 3 房拍卖无报价；Castle Hill $1,700,000 报价和 $1,900,000–$2,000,000 house 无卧室数；Glenhaven 3 房（441m²）和两套无价 4 房；Berowra 一套无价 3 房；Westleigh 3 房只有 Contact Agent。内区：Redfern 153m² 3 房（报价 12 月 3 日降到 $1,700,000，拍卖日期未确认）；Botany 556m² 3 房（报价 $1.75–1.85M）和 360m² 3 房（报价 $1,795,000）——两套 11 月拍卖已过；Croydon Park 538.8m² 3 房和 743m² 3 房 R4 地——两套 11 月拍卖无显示报价；Hurstville 车站附近 645m² 3 房——无显示价格；Marrickville $1.7–1.8M 3 房 semi——最后确认在售 11 月 23 日；Mascot 3 房 cottage——标题 $1,790,000 vs 同页挂牌价 $1,700,000；Ashfield 354.1m² 3 房 Federation cottage 和 1,206m² 3 房——都无显示价格。西边：Kellyville 和 Ermington 有长串未确认区间内名单（真实计数可能更高）；几个计入房源 11 月底/12 月初拍卖已过但仍挂牌（Stanhope Gardens、Auburn、Kellyville Ridge、Baulkham Hills、North Parramatta、Northmead）；Silverwater、Rydalmere、Dundas Valley、Baulkham Hills、Lidcombe、Ermington、Telopea、Pitt Town 不同抓取价格冲突；Ermington $1,800,000 的 5 房 duplex/semi（Domain 说 Duplex，Homely 说 semi-detached）——已排除但标记为可能的 semi。西南/St George/Sutherland：几个计入房源拍卖已过但仍以同报价在售（尤其 Bossley Park、Canterbury、Earlwood、Kingsgrove、Punchbowl、Lugarno、Jannali、Illawong、Gymea、Bexley North）；Georges Hall、Kingsgrove、Chipping Norton、Camden Park、Harrington Park、Abbotsbury、Bringelly、Glenbrook、Woronora Heights（同一套房 $1.88M vs $2.15M–$2.25M）抓取间价格冲突已标记；Miranda 计数包括几套卧室数只通过 Domain 3+/4+ 房筛选名单页确认的房源。</li>
+    <li><strong>学校和交通点评</strong>是一般本地知识（车站线路、挂牌中注明的学区学校），未经门户核实。学区看具体地址且会变——依赖学区前在 NSW Department of Education School Finder 确认任何短名单地址。精英校（James Ruse、Hornsby Girls、St George Girls、Baulkham Hills High、Girraween High、Hurlstone Agricultural、Penrith High、Epping Boys/Girls、Caringbah High、Normanhurst Boys、Sydney Technical、Fort Street、Newtown Performing Arts）靠考试入读，不靠地址；Girraween High 和 Parramatta High 是部分精英。</li>
+    <li><strong>不含具体房源</strong>，按 2026 年 12 月 17 日的要求。未收集地址或房源链接。</li>
+  </ul>
+</section>
+
+<footer>
+  数据截至 2026 年 12 月 17 日研究。来源：realestate.com.au、Domain（实时核查，2026 年 12 月 17 日）；NSW Valuer General 成交数据经 AreaSearch（2026 年 12 月 12 日刷新，2026 年为至约 11 月的部分年）。在售计数是核实样本、保守下限，不是门户总数；价格为显示要价/报价（区间取中点），不是成交价。买房前向代理核实实时状态和价格，学区在 NSW DoE School Finder 逐址确认。
+</footer>
+
+</div>
+<script>
+var DATA = {"t1": [{"rank": 1, "name": "Strathfield", "pc": "2135", "median": 760000, "median_raw": "$760,000", "count_raw": "25", "count": 25, "avg": 731710, "n": 25, "m2024": 750000, "peak": 760000, "peak_year": 2026, "change": 1.3, "offpeak": 0.0, "type": "Mixed — towers + low-rise pockets", "transport": "Strathfield station, T1/T2/T9", "tag": "内西区库存最深，交通枢纽", "verdict": "25 套核实房源，内西区最深；下限降到 $600k 后近乎翻倍（14 → 25），Parramatta Rd 一带小区在 $600k–$700k 成交。均价 $731,710，比 $760,000 中位数低约 $28,000。正在高位（2024 年以来 +1.3%），没有折价，卖点是深度和位置。多为中高层塔楼，低层口袋要专门盯。", "schools": "Strathfield Girls High 在区内，Homebush Boys 在附近，私校/精英选择强；Strathfield Plaza 和知名美食街；内西区最好的铁路枢纽（T1/T2/T9），去市区和各大学都方便。", "caveat": ""}, {"rank": 2, "name": "Eastwood", "pc": "2122", "median": 776000, "median_raw": "$776,000", "count_raw": "9", "count": 9, "avg": 690000, "n": 9, "m2024": 880800, "peak": 880800, "peak_year": 2024, "change": -11.9, "offpeak": -11.9, "type": "Low-rise walk-ups dominate", "transport": "Eastwood station, T9", "tag": "折价 + 低层步梯楼之选", "verdict": "9 套核实房源（$700k–$900k 区间时只有 3 套），均价 $690,000，短名单里最便宜，比 $776,000 中位数低约 $86,000。比 2024 年高点低 11.9%（$880,800 → $776,000），是北区唯一有真实折价又有房可买的区，也是唯一区间内以低层步梯楼为主的区（全砖 3 层楼）。", "schools": "Eastwood Public；Epping Boys/Girls High 和 Cheltenham Girls 在附近；出色的美食购物村（韩餐/中餐）、图书馆、社区感强。T9 去 Macquarie 大学 / Macquarie Park 和市区。", "caveat": "多数房源在 $620k–$700k，几套是拍卖报价、无固定价——需要做好拍卖准备。"}, {"rank": 3, "name": "Hornsby", "pc": "2077", "median": 727000, "median_raw": "$727,000", "count_raw": "68", "count": 68, "avg": 720000, "n": 68, "m2024": 716000, "peak": 727000, "peak_year": 2026, "change": 1.5, "offpeak": 0.0, "type": "Mixed — towers + low-rise pockets", "transport": "Hornsby station, T1+T9+intercity", "tag": "北区选择最深，枢纽最强", "verdict": "68 套核实房源，均价 $720,000，全搜索库存最深，只比 $727,000 中位数低约 $7,000。正在高位（2024 年以来 +1.5%），没有折价，卖点是选择和交通。低层要挑支路口袋，不要 Pacific Hwy 塔楼。", "schools": "Hornsby Girls High（精英）、Hornsby High，Asquith Boys/Girls 一站之隔，Barker College 在附近；Westfield Hornsby、公园、大型枢纽（T1+T9+城际）。北区学校广度和就业/大学连通性最强。", "caveat": "68 套计数由跨度长达约 10 个月的多次抓取拼成，部分房源可能已售——当上限样本看，不是精确实时总数。861 套总数带同一保留。"}, {"rank": 4, "name": "Epping", "pc": "2121", "median": 830000, "median_raw": "$830,000", "count_raw": "26", "count": 26, "avg": 773000, "n": 26, "m2024": 800000, "peak": 832000, "peak_year": 2025, "change": 3.8, "offpeak": -0.2, "type": "Mixed — low-rise walk-ups + mid/high-rise", "transport": "Epping station, T9 + Metro", "tag": "学校 + 交通最好，低层选择深", "verdict": "26 套核实房源，均价 $773,000，北区除 Hornsby 外最深，比 $830,000 中位数低约 $57,000。基本在高位（离 2025 年高点 −0.2%），没有折价；深度、学校和交通是卖点。真正的低层全砖步梯楼和新塔楼并存——步梯楼要专门盯。$600k–$700k 那档在这里加了真实深度（上一轮只是荣誉提名）。", "schools": "Epping Boys High 和 Epping Girls High 在区内，Cheltenham Girls 在附近；Epping 镇中心、图书馆、公园；T9 + Metro 是北区最好的交通（去 Macquarie 大学、市区都快）。", "caveat": ""}, {"rank": 5, "name": "Hurstville", "pc": "2220", "median": 776000, "median_raw": "$776,000", "count_raw": "16", "count": 16, "avg": 679000, "n": 16, "m2024": 750000, "peak": 776000, "peak_year": 2026, "change": 3.5, "offpeak": 0.0, "type": "Mixed — walk-ups off-centre + towers", "transport": "Hurstville station, T4+T8", "tag": "St George 全能之选", "verdict": "16 套核实房源，均价 $679,000，St George 地区最便宜的均价，比 $776,000 中位数低约 $97,000。16 套里 11 套是上一轮没计的 $600k–$700k 新房源，多是中心外安静街道的旧步梯楼。正在高位（2024 年以来 +3.5%），没有折价；深度和 $700k 以下那档是卖点。", "schools": "Westfield、本组最大的美食场景、图书馆、零售/餐饮就业多；唯一的 T4+T8 枢纽——去 Central/各大学最快最灵活。Georges River College Hurstville 校区（现男女校，7–10 年级）加 Hurstville Girls 在附近。", "caveat": ""}, {"rank": 6, "name": "Gladesville", "pc": "2111", "median": 833000, "median_raw": "$833,000", "count_raw": "24", "count": 24, "avg": 805000, "n": 24, "m2024": 816000, "peak": 833000, "peak_year": 2026, "change": 2.1, "offpeak": 0.0, "type": "Low-rise walk-ups dominate", "transport": "Bus + ferry; no rail", "tag": "Eastwood 之后低层深度最好", "verdict": "24 套核实房源，均价 $805,000，比 $833,000 中位数低约 $28,000。正在高位（2024 年以来 +2.1%），没有折价。但这是北区最好的低层深度：多数房源在旧砖步梯楼里。两套计入的报价区间只在顶端与本区间重叠，均价被略微拉高。", "schools": "Gladesville Public，Riverside Girls 在附近，村镇商店和咖啡馆，河畔公园，渡轮码头。无火车站——巴士去市区和 Top Ryde / West Ryde 车站。Eastwood 之后北区每元低层价值最好。", "caveat": ""}, {"rank": 7, "name": "Baulkham Hills", "pc": "2153", "median": 890000, "median_raw": "$890,000", "count_raw": "31", "count": 31, "avg": 731000, "n": 31, "m2024": 870000, "peak": 930000, "peak_year": 2025, "change": 2.3, "offpeak": -4.3, "type": "Mixed — towers dominate + low-rise pockets", "transport": "Bus + Metro nearby (Norwest)", "tag": "库存深、精英校，塔楼为主", "verdict": "31 套核实房源，均价 $731,000，比 $890,000 中位数低约 $159,000——北区相对中位数最便宜的均价（全单位中位数被 3 房房源拉高）。比 2025 年高点低 4.3%（$930,000 → $890,000）。多为中高层塔楼；低层口袋存在但要专门盯。新进短名单——$600k–$700k 那档在这里打开了真实深度。", "schools": "Baulkham Hills High 在区内（精英）；Castle Towers 和 Hills 购物区在附近；巴士 + Norwest/Bella Vista 的 Metro。日常宜居性强；去内西区路程长（巴士 + 经 Parramatta/Strathfield 的火车）。", "caveat": "两套计入报价在不同抓取间冲突——依赖那两套前先核实。"}, {"rank": 8, "name": "Carlingford", "pc": "2118", "median": 702500, "median_raw": "$702,500", "count_raw": "38", "count": 38, "avg": 721000, "n": 38, "m2024": 728000, "peak": 735000, "peak_year": 2025, "change": -3.5, "offpeak": -4.4, "type": "Mostly high-rise towers", "transport": "Light rail + bus; no heavy rail", "tag": "深库存最便宜，James Ruse 在区内", "verdict": "38 套核实房源，均价 $721,000，比 $702,500 中位数高约 $18,000，Hills 一带深库存相对中位数最便宜。比 2025 年高点低 4.4%（$735,000 → $702,500），真实但温和的折价。缺点是楼型：区间内房源绝大多数是高层塔楼，加一个期房项目（2 房 $810,000 起，2027 年中/底完工）。下限放宽后计数近乎四倍（9 → 38）。", "schools": "James Ruse Agricultural High 在区内（精英——靠考试入读，不靠地址）；Carlingford High 在附近；Carlingford Court 商店。无重轨——Parramatta Light Rail + 巴士去 Epping/Parramatta。短名单里去内西区最远。", "caveat": ""}, {"rank": 9, "name": "Campsie", "pc": "2194", "median": 700000, "median_raw": "$700,000", "count_raw": "14", "count": 14, "avg": 684179, "n": 14, "m2024": 650000, "peak": 700000, "peak_year": 2026, "change": 7.7, "offpeak": 0.0, "type": "Mixed — tower-leaning near centre/station, walk-ups on side streets", "transport": "Campsie station, Metro Southwest", "tag": "近内西区选择最深，Metro 直达", "verdict": "14 套核实房源，均价 $684,179，Canterbury-Bankstown 组库存最深、这个价位段均价最便宜。正在高位（2024 年以来 +7.7%），没有折价。中心/车站附近偏塔楼，支路有步梯楼。下限放宽后由荣誉提名升入短名单（6 → 14 套）。", "schools": "Beamish St 咖啡馆和餐馆、Campsie Centre、图书馆、Anzac Park、Cooks River 在附近；学区 Canterbury Boys High 和 Canterbury Girls High（Girls 有资优项目），Kingsgrove North High 男女校可选；最近的精英校 Fort Street 约 5 km。Metro 去市区/大学是真加分。", "caveat": ""}, {"rank": 10, "name": "Rockdale", "pc": "2216", "median": 726250, "median_raw": "$726,250", "count_raw": "13", "count": 13, "avg": 670769, "n": 13, "m2024": 690000, "peak": 726250, "peak_year": 2026, "change": 5.3, "offpeak": 0.0, "type": "Mostly mid/high-rise towers; some low-rise", "transport": "Rockdale station, T4", "tag": "新深库存之选，深库存均价最便宜", "verdict": "13 套核实房源，均价 $670,769，南边深库存均价最便宜，比 $726,250 中位数低约 $55,000。Rockdale 上一轮未计，13 套全是新计入；其中 11 套在 $700,000 以下。正在高位（2024 年以来 +5.3%），没有折价。缺点是楼型：多数是中高层塔楼；低层的是别墅式庭院单位和旧砖楼。新进短名单。", "schools": "Rockdale Public；James Cook Boys Tech 和 Moorefield Girls 在附近；Rockdale Plaza、Bay St 美食街，Brighton-Le-Sands 海滩短途可达。T4 去市区。接受塔楼、或专门盯步梯楼的话，南边每元价值最好。", "caveat": ""}, {"rank": 11, "name": "Lidcombe", "pc": "2141", "median": 790000, "median_raw": "$790,000", "count_raw": "26", "count": 26, "avg": 746212, "n": 26, "m2024": 800000, "peak": 800000, "peak_year": 2024, "change": -1.3, "offpeak": -1.3, "type": "Mostly high-rise towers", "transport": "Lidcombe station, T1/T2/T7 interchange", "tag": "西边库存最深，交通最好", "verdict": "26 套核实房源（$700k–$900k 轮 16 套——$600k 下限加上了 $619k–$699k 那档），均价 $746,212。市场平（2024 年以来 −1.3%，离 2024 年高点 $800,000 低 1.3%）。房源绝大多数是塔楼；区间顶端找到一套全砖带锁车库步梯楼。两套在区间边缘（报价跨 $600k——计为边界）。", "schools": "西边最好的枢纽（T1/T2/T7）——从西边去 Strathfield/内西区最短；Lidcombe 商店、Auburn 在附近、Sydney Olympic Park 就在门口（Metro West 站在建，约 2032 年）。西边交通 + 深度组合最强；低层适配是弱点。", "caveat": ""}, {"rank": 12, "name": "Penshurst", "pc": "2222", "median": 716000, "median_raw": "$716,000", "count_raw": "9", "count": 9, "avg": 686333, "n": 9, "m2024": 680000, "peak": 716000, "peak_year": 2026, "change": 5.3, "offpeak": 0.0, "type": "Low-rise walk-up", "transport": "Penshurst station, T4", "tag": "最安静的家庭村镇，真正低层", "verdict": "9 套核实房源，均价 $686,333——上一轮 5 套，多出的 4 套全是 $600k–$700k 房源。比 $716,000 中位数低约 $30,000。正在高位、2024 年以来 +5.3%——是动量，不是便宜。全区真正的低层步梯楼，包括顶层和别墅式单位。", "schools": "Georges River College Penshurst 校区（2025 年起男女校，7–10 年级）在区内；Marist College Penshurst 在附近。安静村镇（Penshurst St/Forest Rd 商店、Penshurst Park、Olds Park），社区感强。日常宜居；去 Hurstville/市区就业和大学走 T4 到 Central。", "caveat": ""}, {"rank": 13, "name": "Parramatta", "pc": "2150", "median": 620000, "median_raw": "$620,000", "count_raw": "6", "count": 6, "avg": 667333, "n": 6, "m2024": 625000, "peak": 625000, "peak_year": 2024, "change": -0.8, "offpeak": -0.8, "type": "Mixed — towers + low-rise pockets", "transport": "Parramatta station, T1/T2/T5/T9 + Light Rail", "tag": "西边交通/生活最好，枢纽均价最便宜", "verdict": "6 套核实房源，均价 $667,333——枢纽区里均价最便宜。市场平（2024 年以来 −0.8%，2026 年 625 套单位成交——本组最深的成交基础，中位数可靠）。6 套里 2 套是真正的低层步梯楼（一套 $600,000 起带安全车位的精品低层小区，一套 8 户双砖楼 $680,000）；其余是塔楼。新进短名单——$700k–$900k 轮根本没计（$620,000 中位数在旧下限之下）。", "schools": "西边的市政和就业枢纽——Parramatta Square、Westfield、Parramatta River、Western Sydney University 校区和 Light Rail，本组交通最好（T1/T2/T5/T9 + Light Rail）。Parramatta High School 和 Arthur Phillip High 在附近；Parramatta Public 在区内。西边就业和大学的最好基地，一程直达火车（T1/T2，约 25 分钟）到 Strathfield。", "caveat": "一套房源靠 41 天前的抓取——计数当 5–6 套看。"}, {"rank": 14, "name": "Ashfield", "pc": "2131", "median": 895000, "median_raw": "$895,000", "count_raw": "14", "count": 14, "avg": 766000, "n": 14, "m2024": 847500, "peak": 895000, "peak_year": 2026, "change": 5.6, "offpeak": 0.0, "type": "Mixed — walk-ups off-centre + towers", "transport": "Ashfield station, T2", "tag": "有真步梯楼的深选择", "verdict": "14 套核实房源（自 $700k–$900k 轮结转），均价 $766,000——比 $895,000 中位数低约 $129,000，内西区相对中位数最便宜。正在高位（2024 年以来 +5.6%），无离高点折价。Liverpool Rd 以外有步梯楼，车站附近是塔楼。没有核实到新的 $600k–$700k 房源（一套 $650k 是 Affordable Housing Scheme 仅投资者单位且无车位——已排除；一套 $700k 拍卖报价可能已在结转的 14 套里）。", "schools": "Ashfield Boys High 和 Ashfield Girls High 在区内，Ashfield Public；Liverpool Rd 美食街、Ashfield Mall、Pratten Park；T2 去 Central 和 Strathfield（两站）。日常宜居性强。", "caveat": ""}, {"rank": 15, "name": "Burwood", "pc": "2134", "median": 855000, "median_raw": "$855,000", "count_raw": "5", "count": 5, "avg": 699000, "n": 5, "m2024": 904750, "peak": 926500, "peak_year": 2025, "change": -5.5, "offpeak": -7.7, "type": "Mixed — low-rise pockets + towers", "transport": "Burwood station, T1/T2", "tag": "内西区均价最便宜，真实折价", "verdict": "本轮新样本 5 套核实房源，均价 $699,000——内西区组最便宜。比 2025 年高点低 7.7%（$926,500 → $855,000），成交量扎实（2026 年 160 套），折价看起来真实，不是数据薄噪音。楼型混合：真正的低层口袋加车站塔楼。新进短名单——房源就在 $600k–$700k 那档。", "schools": "Burwood Girls High 在区内，Burwood Public；Westfield Burwood，内西区最大的美食场景；T1/T2 枢纽，两站到 Strathfield。Strathfield 本身之后，本组配套 + 价值组合最强。", "caveat": ""}], "t2": [{"rank": 1, "name": "Strathfield", "pc": "2135", "median": 760000, "median_raw": "$760,000", "count_raw": "3", "count": 3, "avg": 1450000, "n": 3, "m2024": 750000, "peak": 760000, "peak_year": 2026, "change": 1.3, "offpeak": 0.0, "type": "Townhouse", "transport": "T1/T2/T9 interchange", "tag": "内西区枢纽本身", "verdict": "3 套核实房源，均价 $1,450,000，跨整个区间（$1.38M–$1.57M）。正在高位（2024 年以来 +1.3%），没有折价——价值在位置，不在价格。", "schools": "Strathfield Girls High 在区内，Homebush Boys 在附近，私校/精英选择强；Strathfield Plaza 和知名美食街；本组最好的铁路枢纽（T1/T2/T9），去市区和各大学最方便。", "caveat": "一套 $1,380,000 房源 12 月 5 日和 12 日拍卖已过（仍挂牌——核实）；一套 $1,400,000 只来自单个聚合站，卧室/类型未完全核实。"}, {"rank": 2, "name": "Baulkham Hills", "pc": "2153", "median": 890000, "median_raw": "$890,000", "count_raw": "8", "count": 8, "avg": 1286875, "n": 8, "m2024": 870000, "peak": 930000, "peak_year": 2025, "change": 2.3, "offpeak": -4.3, "type": "Townhouse", "transport": "Bus to Castle Hill Metro / Parramatta", "tag": "北区库存最深，均价最便宜", "verdict": "8 套核实房源——北区库存最深——均价 $1,286,875，北区组最便宜，这个价位段每卧室价值最好。比高点低 4.3%。包括一套无 strata 的别墅式 townhouse。", "schools": "Baulkham Hills High（精英）在区内；Castle Towers 在附近；巴士去 Castle Hill Metro / Parramatta。成熟家庭区，社区感强。", "caveat": "一套计入房源价格被标记（一套 $1,350,000 townhouse 在 6 月副本显示 Under Contract、12 月副本在售）；西组只找到 3 套（一套 under offer、两套只有 REA 记录未再找到）——北组的 8 套是更全的计数。"}, {"rank": 3, "name": "Edmondson Park", "pc": "2174", "median": 765000, "median_raw": "$765,000", "count_raw": "9", "count": 9, "avg": 1311667, "n": 9, "m2024": 723500, "peak": 765000, "peak_year": 2026, "change": 5.7, "offpeak": 0.0, "type": "Townhouse (3–4BR, mostly new)", "transport": "Edmondson Park station, T2/T5", "tag": "全搜索库存最深，全新 4 房", "verdict": "9 套核实房源——全搜索库存最深——均价 $1,311,667。$1.4M–$1.6M 那档加上全新 4 房 townhouse（$1,425,000 和 $1,550,000）；全新 3 房 $1,225,000 起。正在高位（2024 年以来 +5.7%），没有折价——深度和新是卖点。", "schools": "新 Edmondson Park Public School 在本地；Ed.Square 商店/咖啡馆；新高中 2027 年第一学期开学；车站（T2/T5）。火车去 Strathfield 约 50–70 分钟需换乘。", "caveat": "新楼盘被多家代理以相同价位推广——计数是 distinct 房源，不一定是 distinct 住宅。"}, {"rank": 4, "name": "Caringbah", "pc": "2229", "median": 970000, "median_raw": "$970,000", "count_raw": "7", "count": 7, "avg": 1299286, "n": 7, "m2024": 887500, "peak": 970000, "peak_year": 2026, "change": 9.3, "offpeak": 0.0, "type": "Townhouse/villa", "transport": "Caringbah station, T4", "tag": "南边库存最深，精英校，海滩", "verdict": "7 套核实房源，均价 $1,299,286——Shire 组均价最便宜。正在高位（2024 年以来 +9.3%）。", "schools": "Caringbah High（精英）在区内；镇中心、海滩、T4 车站。", "caveat": "计数软——7 套里 2 套拍卖后价格沿用先前报价，1 套实时名单价格被剥除。扎实子集：5 套，均价 $1,319,000。依赖全计数前先核实。"}, {"rank": 5, "name": "Matraville", "pc": "2036", "median": 1075000, "median_raw": "$1,075,000", "count_raw": "3", "count": 3, "avg": 1321667, "n": 3, "m2024": 990000, "peak": 1196000, "peak_year": 2025, "change": 8.6, "offpeak": -10.1, "type": "Townhouse", "transport": "Bus; no train", "tag": "东区价值最好，折价信号最大", "verdict": "3 套核实房源，均价 $1,321,667，全在同一个公园绿地小区。2024–2026 窗口下是短名单里最大的离高点信号（比 2025 年高点低 10.1%），也是东区有房可买的最大折价信号（上一轮排第 12）。", "schools": "近 Maroubra Beach / Heffron Park / Eastgardens；靠巴士（无火车）。", "caveat": "一套拍卖（12 月 12 日）已过——核实。南组看到同样 3 套，均价 $1,338,333——同一小区 $50k 门户差异；此处用内区组的 $1,321,667（与上一轮一致）。"}, {"rank": 6, "name": "Oatley", "pc": "2223", "median": 1030000, "median_raw": "$1,030,000", "count_raw": "2", "count": 2, "avg": 1412500, "n": 2, "m2024": 971500, "peak": 1125000, "peak_year": 2025, "change": 6.0, "offpeak": -8.4, "type": "Townhouse", "transport": "Oatley station, T4", "tag": "南边生活 + 通勤最好", "verdict": "2 套核实房源，均价 $1,412,500，包括一套区间顶端的新 $1,525,000 房源。比高点低 8.4%（新窗口下不变，排名由第 11 升至第 6）。", "schools": "河畔生活（Oatley Park / Georges River），Oatley Public，T4 车站（约 35 分钟到 Central）。", "caveat": ""}, {"rank": 7, "name": "Panania", "pc": "2213", "median": 870000, "median_raw": "$870,000", "count_raw": "6", "count": 6, "avg": 1319167, "n": 6, "m2024": 956000, "peak": 956000, "peak_year": 2024, "change": -9.0, "offpeak": -9.0, "type": "Townhouse/villa", "transport": "Panania station, T8", "tag": "套数强、价值好，需核实", "verdict": "6 套核实房源（南组），均价 $1,319,167。比高点低 9.0%（新窗口下不变，排名由第 14 升至第 7）。安静成熟口袋；Panania 车站（T8）、本地商店；Panania Public / North Public。", "schools": "Panania Public / North Public；Panania 车站（T8），本地商店，安静成熟的家庭口袋。", "caveat": "西南组独立只找到 1 套在售 villa（$1,280,000），且未再找到上一轮的 3 房 townhouse——6 套里 5 套依赖计数前需向代理核实。一套房源在一个门户标为 semi-detached（按先前惯例计为 townhouse，已标记）。"}, {"rank": 8, "name": "Norwest", "pc": "2153", "median": 900000, "median_raw": "$900,000", "count_raw": "4", "count": 4, "avg": 1418125, "n": 4, "m2024": 970000, "peak": 977500, "peak_year": 2025, "change": -7.2, "offpeak": -7.9, "type": "Townhouse", "transport": "Norwest Metro", "tag": "离高点信号，Metro，就业", "verdict": "4 套核实房源，均价 $1,418,125，全严格在区间内。单位中位数比 2025 年高点低 7.9%（$977,500 → $900,000）——新窗口下信号大幅缩小（旧 2021 年高点读数 −20.6%），不再是短名单最大（Matraville −10.1% 是）——但 townhouse 守在 $1.33–1.52M，折价在单位结构里，未在 townhouse 价格中证实。一套报价从 $1.585–1.65M 下调。", "schools": "Norwest Metro，Norwest Business Park（就业）；Bella Vista Farm Park。", "caveat": ""}, {"rank": 9, "name": "Kirrawee", "pc": "2232", "median": 900000, "median_raw": "$900,000", "count_raw": "1", "count": 1, "avg": 1200000, "n": 1, "m2024": 880000, "peak": 945000, "peak_year": 2025, "change": 2.3, "offpeak": -4.8, "type": "Townhouse", "transport": "Kirrawee station, T4", "tag": "全搜索最便宜的房源", "verdict": "1 套核实房源 $1,200,000——区间下限，短名单最便宜。比高点低 4.8%。只有 1 套、信号温和，排名由第 5 降至第 9。", "schools": "Kirrawee Public / High，South Village 商店，T4 车站。扎实的 Shire 家庭区。", "caveat": "只有 1 套（上一轮 2 套）——库存薄，当观察名单，不要指望有选择。"}, {"rank": 10, "name": "Dundas Valley", "pc": "2117", "median": 1200000, "median_raw": "$1,200,000", "count_raw": "5", "count": 5, "avg": 1350600, "n": 5, "m2024": 1191800, "peak": 1255000, "peak_year": 2025, "change": 0.7, "offpeak": -4.4, "type": "Townhouse", "transport": "Bus to Parramatta / Eastwood", "tag": "北区离 Strathfield 最近的口袋", "verdict": "5 套核实房源，均价 $1,350,600——本轮出现的新簇（上一轮的簇已清）。比高点低 4.4%（新窗口下不变）。", "schools": "巴士去 Parramatta / Eastwood；北区离 Strathfield 最近的口袋。中位数序列薄（2026 年 19 套成交）——走势谨慎看。", "caveat": "西组证明旧 view.com.au 簇过期（两套 townhouse 已售、仍显示在售）；这 5 套是不同的新簇——但依赖前核实实时状态。"}, {"rank": 11, "name": "Castle Hill", "pc": "2154", "median": 990000, "median_raw": "$990,000", "count_raw": "6", "count": 6, "avg": 1445000, "n": 6, "m2024": 950000, "peak": 1020000, "peak_year": 2025, "change": 4.2, "offpeak": -2.9, "type": "Townhouse", "transport": "Castle Hill Metro, M1", "tag": "Metro + Castle Towers，库存深", "verdict": "6 套核实房源，均价 $1,445,000（严格在区间内 $1,404,000，n=5；一套是全新 $1.6–1.7M 端点触及）。比高点低 2.9%。信号温和，排名由第 8 降至第 11。", "schools": "Castle Hill Metro（M1），Castle Towers；Castle Hill High，Oakhill College 在附近。", "caveat": "两套房源 12 月 17 日晚拍卖——核实结果。西组找到 4 套；北组的 6 套是更全的计数。"}, {"rank": 12, "name": "Epping", "pc": "2121", "median": 830000, "median_raw": "$830,000", "count_raw": "2", "count": 2, "avg": 1257500, "n": 2, "m2024": 800000, "peak": 832000, "peak_year": 2025, "change": 3.8, "offpeak": -0.2, "type": "Townhouse + villa", "transport": "Epping station, Metro + T9", "tag": "北区学校 + 交通基地", "verdict": "2 套核实房源，均价 $1,257,500——Ryde/Epping 簇均价最便宜。基本在高位（−0.2%），排名由第 6 降至第 12；学校/交通理由不变。", "schools": "Epping Boys / Girls High（精英），Cheltenham Girls 在附近；Macquarie University 一站之隔；Epping 车站（Metro + T9）。北区最好的基地。", "caveat": "一套 villa 价格冲突（$1,200,000 拍卖报价最新 vs $1.38–1.43M 旧价）；另一套 townhouse $1.3–1.33M，11 月 14 日拍卖已过，strata 高（约 $1,856/季）。"}, {"rank": 13, "name": "Hornsby", "pc": "2077", "median": 727000, "median_raw": "$727,000", "count_raw": "4", "count": 4, "avg": 1331250, "n": 4, "m2024": 716000, "peak": 727000, "peak_year": 2026, "change": 1.5, "offpeak": 0.0, "type": "Townhouse", "transport": "Hornsby station, T1+T9+intercity", "tag": "北区交通和学校广度最好", "verdict": "4 套核实房源，均价 $1,331,250，全严格在区间内。正在高位（2024 年以来 +1.5%），排名由第 7 降至第 13；学校/交通理由不变。", "schools": "Hornsby Girls High（精英）、Hornsby High，Asquith Boys/Girls 一站之隔，Barker College 在附近；Westfield Hornsby，大型枢纽（T1+T9+城际）。北区学校广度和就业/大学连通性最强。", "caveat": "一套报价冲突（REA $1.15M 起 vs Domain $1.35M）且 12 月 12 日拍卖已过。"}, {"rank": 14, "name": "Miranda", "pc": "2228", "median": 846250, "median_raw": "$846,250", "count_raw": "6", "count": 6, "avg": 1408333, "n": 6, "m2024": 836500, "peak": 850000, "peak_year": 2025, "change": 1.2, "offpeak": -0.4, "type": "Townhouse", "transport": "Miranda station, T4", "tag": "Shire 配套枢纽，区间内新开", "verdict": "6 套核实房源，均价 $1,408,333——全由 $1.4M–$1.6M 那档打开。基本在高位（−0.4%），排名由第 10 降至第 14。", "schools": "Westfield Miranda；Miranda Public，Port Hacking High 在附近；T4 车站。Shire 购物/交通组合最好。", "caveat": "一套房源拍卖（12 月 16 日）已过——核实状态。"}, {"rank": 15, "name": "Kellyville", "pc": "2155", "median": 827000, "median_raw": "$827,000", "count_raw": "5", "count": 5, "avg": 1346300, "n": 5, "m2024": 820000, "peak": 830000, "peak_year": 2025, "change": 0.9, "offpeak": -0.4, "type": "Townhouse", "transport": "Kellyville Metro", "tag": "Metro 上西边深口袋", "verdict": "5 套核实房源，均价 $1,346,300——区间内西边最大的口袋。比高点低 0.4%（旧 2021 年高点读数 −1.3%），基本在高位；短名单里去 Strathfield 最远，排名由第 13 降至第 15。", "schools": "Kellyville Metro 车站；Kellyville High；Rouse Hill Town Centre 在附近。较新小区，Metro 可达。", "caveat": "两个标记——一套价格最后更新 10 月 14 日；一套 $1,600,000 上限的 4 房只来自摘要。北组找到 3 套（均价 $1,226,333）；此处用西组的 5 套。去 Strathfield 路程长（约 60–75 分钟需换乘）。"}], "t3": [{"rank": 1, "name": "Kingsgrove", "pc": "2208", "median": 1878000, "median_raw": "$1,878,000", "count_raw": "11", "count": 11, "avg": 1880000, "n": 11, "m2024": 1900000, "peak": 1900000, "peak_year": 2024, "change": -1.2, "offpeak": -1.2, "type": "All detached", "transport": "Kingsgrove station, T8", "tag": "库存最深 + 学校组合最强", "verdict": "11 套核实房源——Canterbury-Bankstown/St George 地区区间内库存最深——均价 $1,880,000，几乎正好在 $1,878,000 中位数上，这个价位段在这里买普通 3–4 房家庭住宅，不只是顶端。370–676m² 上 3–5 房。中位数 2024 年以来跌 1.2%，泡沫少。只比 2024 年高点低 1.2%，价值在库存深度，不在周期折价。", "schools": "St George 组区内学校组合最强——Kingsgrove High 和 Kingsgrove North High（都有资优班），St Ursula's College（天主教女校）在附近，Beverly Hills Girls 约 2 km，Sydney Technical（精英）约 2.4 km。安静绿树成荫的住宅街；Kingsgrove 车站（T8）。", "caveat": "几套是拍卖日期已过的拍卖房——确认实时状态；M5/M8 开车区。"}, {"rank": 2, "name": "Hornsby", "pc": "2077", "median": 1776167, "median_raw": "$1,776,167", "count_raw": "3（2 扎实 + 1 待定）", "count": 3, "avg": 1806667, "n": 3, "m2024": 1785000, "peak": 1850000, "peak_year": 2025, "change": -0.5, "offpeak": -4.0, "type": "All detached", "transport": "Hornsby station, T1+T9+intercity", "tag": "北区枢纽最好，交通最好", "verdict": "3 套核实房源（2 扎实 + 1 待定），均价 $1,806,667，比 2025 年高点（$1.85M）低 4.0%。全是 739m²+ 的独立 4 房。旧 $1.5M–$1.8M 区间的三套 Hornsby 房源（均价 $1,582,000）全已落到新区间的下限之下——这个价位段现在买 Hornsby 4 房市场的顶端。", "schools": "Hornsby Girls High（精英）和 Hornsby High 在区内，Barker College 在附近，Asquith Boys/Girls 一站之隔；Westfield Hornsby、图书馆、公园。全搜索学校广度最强、铁路连通性最好（T1 + T9 + Central Coast/Newcastle 城际）——大学和兼职的最好基地，去 Strathfield 约 50–60 分钟。", "caveat": "只有 3 套；Hornsby 其他多数 house 在区间之下（$1.4–1.65M）或之上（$2M+）。"}, {"rank": 3, "name": "Kirrawee", "pc": "2232", "median": 1812500, "median_raw": "$1,812,500", "count_raw": "8", "count": 8, "avg": 1848125, "n": 8, "m2024": 1700000, "peak": 1821500, "peak_year": 2025, "change": 6.6, "offpeak": -0.5, "type": "Houses + semis", "transport": "Kirrawee station, T4", "tag": "Shire 全能之选", "verdict": "8 套核实房源，均价 $1,848,125——Shire 里 Miranda 之后核实库存最深，全尺寸 house（556–822m²）和 semi（303–348m²）真混合，跨 $1.7M（下限处 822m² 上 5 房）到 $2.0M。只比高点低 0.5%，没有折价——深度和适配是卖点。", "schools": "Kirrawee High 本地，Kirrawee 车站（T4）在中心，Westfield Miranda 5 分钟。深度 + 交通 + 学校综合 Shire 之选。", "caveat": "一套是 $2.0M 上限的 4 房 semi，11 月 28 日拍卖已过——确认状态。"}, {"rank": 4, "name": "Miranda", "pc": "2228", "median": 2007944, "median_raw": "$2,007,944", "count_raw": "12", "count": 12, "avg": 1900833, "n": 12, "m2024": 1850000, "peak": 2007944, "peak_year": 2026, "change": 8.5, "offpeak": 0.0, "type": "Houses + semis", "transport": "Miranda station, T4", "tag": "全搜索库存最深，Shire 配套枢纽", "verdict": "12 套核实房源——全搜索区间内库存最深——均价 $1,900,833。但这个价位段在这里买入门房源（中位数 $2,007,944 在区间之上），多是区间顶端的较小 semi；价格跨 $1.7M（下限处 746m² 上 5 房）到 $2.1M（边界上限区间）。正在高位（2024 年以来 +8.5%）。", "schools": "Shire 的配套枢纽——T4 车站、Westfield Miranda、Sutherland Hospital 和 TAFE 在附近——Shire 里就业和大学/TAFE 可达性最好。", "caveat": "几套房源卧室数只通过 Domain 的 3+/4+ 房筛选名单页确认，不在摘要本身——依赖前重新核实卧室数。"}, {"rank": 5, "name": "Campsie", "pc": "2194", "median": 1975000, "median_raw": "$1,975,000", "count_raw": "8", "count": 8, "avg": 1841000, "n": 8, "m2024": 1780000, "peak": 1975000, "peak_year": 2026, "change": 11.0, "offpeak": 0.0, "type": "All detached", "transport": "Campsie station, T8 + Metro", "tag": "离内西区最近，车站 + Metro", "verdict": "8 套核实房源，均价 $1,841,000——499–625m² 上 3–5 房。中位数（$1,975,000）近区间顶端，这个价位段买 Campsie 较便宜一端——但位置溢价就是重点：Canterbury-Bankstown 组去 Strathfield/内西区通勤最短，有车站 + Metro。正在高位（2024 年以来 +11.0%）；这个价位段是这个市场的底部，不是中部。", "schools": "Campsie Centre 和商业街、图书馆、Anzac Park、Cooks River 在附近；学区 Canterbury Boys High 和 Canterbury Girls High（Girls 有资优项目）；Metro 去市区/大学是真加分。", "caveat": ""}, {"rank": 6, "name": "Padstow", "pc": "2211", "median": 1710500, "median_raw": "$1,710,500", "count_raw": "8", "count": 8, "avg": 1742000, "n": 8, "m2024": 1572500, "peak": 1710500, "peak_year": 2026, "change": 8.8, "offpeak": 0.0, "type": "Houses + semis", "transport": "Padstow station, T8", "tag": "均价最便宜，真正的家庭住宅", "verdict": "8 套核实房源，均价 $1,742,000——Canterbury-Bankstown/St George 地区均价最便宜——多是 332–619m² 上 5 房。中位数（$1,710,500）在区间内，这个价位段买普通家庭住宅，不只是顶端。正在高位（2024 年以来 +8.8%），无周期折价——价值在诚实定价和每元面积。", "schools": "Padstow 车站（T8）；Padstow Park Public；大家庭区，河畔配套。", "caveat": ""}, {"rank": 7, "name": "Baulkham Hills", "pc": "2153", "median": 1850000, "median_raw": "$1,850,000", "count_raw": "7", "count": 7, "avg": 1880714, "n": 7, "m2024": 1919000, "peak": 1970000, "peak_year": 2025, "change": -3.6, "offpeak": -6.1, "type": "6 detached + 1 semi", "transport": "Bus to Parramatta/Castle Hill", "tag": "地块最大，Hills 学校枢纽", "verdict": "7 套核实房源（西边并列最深），均价 $1,880,714，在本地区最大地块上（701–1,267m²）——4–6 房加一套 5 房 semi。比 2025 年高点（$1,970,000）低 6.1%。", "schools": "Hills 的学校枢纽——Baulkham Hills High（精英）和 Model Farms High 在附近。土地面积和学校选择最好。", "caveat": "几套房源 11 月 28–29 日拍卖已过但仍挂牌——确认实时状态。无车站（最近的 Metro 在 Bella Vista/Norwest）。"}, {"rank": 8, "name": "North Parramatta", "pc": "2151", "median": 1970000, "median_raw": "$1,970,000", "count_raw": "3", "count": 3, "avg": 1841667, "n": 3, "m2024": 1682500, "peak": 1970000, "peak_year": 2026, "change": 17.1, "offpeak": 0.0, "type": "All detached", "transport": "Bus/light rail to Parramatta station", "tag": "Parramatta 附近地块最大", "verdict": "3 套核实房源，均价 $1,841,667——696–830m² 上 4–5 房，Parramatta 簇地块最大。中位数在 2024–2026 高位（2024 年以来 +17.1%，15 区短名单涨幅最强）——宜居溢价之选，不是便宜货。", "schools": "步行/巴士到 Parramatta CBD、车站和 light rail；Parramatta High（部分精英）在区内，James Ruse 在附近；Hills/西边各区里离 Strathfield 最近。", "caveat": "只有 3 套；一套 5 房 2026 年 8 月 22 日拍卖，但在 20 天前的抓取里仍以 $1,850,000 报价挂牌。"}, {"rank": 9, "name": "Carlingford", "pc": "2118", "median": 2037500, "median_raw": "$2,037,500", "count_raw": "4", "count": 4, "avg": 1747500, "n": 4, "m2024": 2161944, "peak": 2230000, "peak_year": 2025, "change": -5.8, "offpeak": -8.6, "type": "All detached", "transport": "Light rail + bus", "tag": "北区库存最深，均价最便宜", "verdict": "4 套核实房源，均价 $1,747,500——北区组均价最便宜，比 $2,037,500 中位数低约 $290,000，比 2025 年高点（$2,230,000）低 8.6%——北区唯一折价和深度重合的区。677–794m² 上 3–7 房。这个价位段买 Carlingford 的底部——$2.04M 中位数区里小/旧 3 房在中型地块上。区内无重轨。", "schools": "James Ruse（精英）的上行是大的——靠考试入读，不靠地址；Carlingford High 和 Carlingford West Public 在区内；Carlingford Court 商店；light rail + 巴士去 Epping/Parramatta（去 Strathfield 约 50 分钟）。", "caveat": ""}, {"rank": 10, "name": "Lidcombe", "pc": "2141", "median": 1959440, "median_raw": "$1,959,440", "count_raw": "5", "count": 5, "avg": 1880000, "n": 5, "m2024": 1710000, "peak": 1959440, "peak_year": 2026, "change": 14.6, "offpeak": 0.0, "type": "4 detached + 1 semi", "transport": "Lidcombe station, T1/T2/T7", "tag": "去 Strathfield 通勤最好之一", "verdict": "5 套核实房源，均价 $1,880,000——594–665m² 地块上 3 房加一套 5 房 semi（306m²），全在 $1,800,000–$1,900,000。中位数在高位（2024 年以来 +14.6%）。这个价位段在区中位数之下，买扎实的 3 房，不是顶端。", "schools": "Lidcombe 车站（T1/T2/T7）直达 Strathfield——西组去内西区通勤最好之一。Lidcombe Public 在区内；Auburn Girls/Birrong 在附近；离 Strathfield 近。", "caveat": "一套 3 房报价在抓取间移动（$1,700,000 vs 最新 $1,600,000——按最新排除）。"}, {"rank": 11, "name": "Chipping Norton", "pc": "2170", "median": 1550000, "median_raw": "$1,550,000", "count_raw": "7", "count": 7, "avg": 1843000, "n": 7, "m2024": 1415000, "peak": 1550000, "peak_year": 2026, "change": 9.5, "offpeak": 0.0, "type": "All detached", "transport": "Bus to Liverpool", "tag": "湖畔生活，Liverpool 就业", "verdict": "7 套核实房源，均价 $1,843,000——545–816m² 上 4–5 房（加一块 3,968m² 生活地块 $1,999,999，价格冲突——另一来源显示 $2,150,000）。这个价位段相对 $1,550,000 中位数买普通的好房子，在 2170 簇典型地块最大。正在高位（2024 年以来 +9.5%）。无车站——巴士去 Liverpool（约 10–15 分钟）或 Holsworthy。", "schools": "西南的生活之选——Chipping Norton Lake、Georges River、湖畔公园和保护区；Chipping Norton Public 在区内，Moorebank High 在附近；Hurlstone Agricultural（精英）在 Glenfield 一站之隔。Liverpool 的就业/CBD 短途巴士可达。", "caveat": ""}, {"rank": 12, "name": "Harrington Park", "pc": "2567", "median": 1580000, "median_raw": "$1,580,000", "count_raw": "8", "count": 8, "avg": 1831000, "n": 8, "m2024": 1419999, "peak": 1580000, "peak_year": 2026, "change": 11.3, "offpeak": 0.0, "type": "All detached", "transport": "Bus to Campbelltown/Narellan", "tag": "Macarthur 最好，现代大房", "verdict": "8 套核实房源，均价 $1,831,000——544–761m² 上大型现代 4–5 房小区住宅（Harrington Grove 小区），Liverpool 西南库存最深。正在高位（2024 年以来 +11.3%）。巴士去 Campbelltown/Narellan；去 Strathfield 1.5 小时+ 且无铁路——更适合长期家庭基地，不是日常通勤。", "schools": "Harrington Park Public 在区内；近 Narellan Town Centre；家庭导向小区生活。", "caveat": ""}, {"rank": 13, "name": "Marrickville", "pc": "2204", "median": 2100000, "median_raw": "$2,100,000", "count_raw": "3", "count": 3, "avg": 1775000, "n": 3, "m2024": 2050000, "peak": 2197500, "peak_year": 2025, "change": 2.4, "offpeak": -4.4, "type": "1 terrace + 2 semis", "transport": "Marrickville + Sydenham stations, Metro", "tag": "内区库存最深，生活最好", "verdict": "3 套核实房源，均价 $1,775,000——内区区间内库存最深，比 $2,100,000 中位数低约 $325,000。一套约 190m² 带双车库 3 房 terrace $1,850,000；一套 252m² 3 房 Federation semi 报价 $1.7–1.8M；一套 238m² 3 房实心砖 semi 报价 $1.7–1.75M（12 月 19 日周六看房——本地区最新房源）。比 2025 年高点低 4.4%。土地 190–252m²，三套里两套完全无停车位；这个价位段买 Marrickville 的底部。", "schools": "内区的生活之选——Marrickville Road 和 Illawarra Road 美食街、Marrickville Metro、Enmore 咖啡馆；Marrickville Public 和 Marrickville High 学区；Marrickville 车站（T3）加 Sydenham Metro。能接受没院子没车位的话，日常宜居性最好。", "caveat": "$1.7–1.8M 那套 semi 最后确认在售是 11 月 23 日——核实状态。"}, {"rank": 14, "name": "Kogarah", "pc": "2217", "median": 1650000, "median_raw": "$1,650,000", "count_raw": "3", "count": 3, "avg": 1916667, "n": 3, "m2024": 1855000, "peak": 1900000, "peak_year": 2025, "change": -11.1, "offpeak": -13.2, "type": "All detached", "transport": "Kogarah station, T4", "tag": "真实折价最深，St George 学校/就业最强", "verdict": "3 套核实房源，均价 $1,916,667——在区间最顶端，余量小。但该区比 2025 年高点低 13.2%（$1.9M → $1.65M），比 2024 年低 11.1%——短名单 2024→2026 跌幅最陡——是全搜索有房可买的真实折价最深。322–424m² 上 3–4 房（小地块）。只有 3 套，全在区间顶端；一套 392m² 上 3 房 $1,690,000，只比下限低 $10k。", "schools": "St George 组学校/就业组合最好——St George Girls High 在区内（全精英——住那里无学区优先；9 年级入读靠 HAST 且要有空位），Kogarah High、James Cook Boys Tech、Moorefield Girls；TAFE NSW St George 校区在区内；St George Hospital 区是真就业地。T4 车站；Shire/St George 组去 Strathfield/内西区最短。", "caveat": ""}, {"rank": 15, "name": "Cherrybrook", "pc": "2126", "median": 2330000, "median_raw": "$2,330,000", "count_raw": "3（2 扎实 + 1 待定）", "count": 3, "avg": 1815000, "n": 3, "m2024": 2340000, "peak": 2400000, "peak_year": 2025, "change": -0.4, "offpeak": -2.9, "type": "1 semi + 2 detached", "transport": "Cherrybrook station, Metro North West", "tag": "Hills Metro + 学校组合最好", "verdict": "3 套核实房源（2 扎实 + 1 待定），均价 $1,815,000——一套 3 房 semi $1,720,000–$1,780,000，一套 4 房 $1,780,000–$1,850,000，一套 1,069m² 上 5 房拍卖报价 $1,880,000（12 月 5 日拍卖已过——待定）。这个价位段买 $2,330,000 中位数区的底部（中位数 2024 年以来 −0.4%，只比高点低 2.9%）——区间内是较小/较旧一端，Cherrybrook 多数 3 房是约 277–305m² 上 semi/duplex。", "schools": "Cherrybrook Technology High 在区内；Cherrybrook 车站，Metro North West——快、班次密；本组 Metro 可达性最强。Cherrybrook Village 商店；绿树成荫的成熟 Hills 街道。", "caveat": ""}], "t2full": [["Thornleigh 2120", "$760,000", "1", "$1,580,000 (n=1)", "$810,000", "$980,000 (2025)", "−6.2%", "−22.4%", "Townhouse", "Thornleigh station, T9"], ["Beecroft 2119", "$1,025,000", "1", "$1,375,000 (n=1)", "$1,000,000", "$1,085,000 (2025)", "+2.5%", "−5.5%", "Townhouse", "Beecroft station, T9"], ["Wahroonga 2076", "$1,200,000", "1", "$1,215,000 (n=1)", "$1,040,000", "$1,200,000 (2026)", "+15.4%", "0.0%", "Townhouse", "Wahroonga station, T1/T9"], ["Gordon 2072", "$985,000", "1", "$1,450,000 (n=1)", "$894,000", "$985,000 (2026)", "+10.2%", "0.0%", "Townhouse", "Gordon station, T1/T9"], ["St Ives 2075", "$1,120,000", "1", "$1,600,000 (n=1)", "$960,000", "$1,130,000 (2025)", "+16.7%", "−0.9%", "Townhouse", "Bus to Gordon / Chatswood"], ["Hornsby 2077", "$727,000", "4", "$1,331,250 (n=4)", "$716,000", "$727,000 (2026)", "+1.5%", "0.0%", "Townhouse", "Hornsby station, T1+T9+intercity"], ["Asquith 2077", "$725,000", "3", "$1,389,167 (n=3)", "$725,000", "$727,000 (2025)", "0.0%", "−0.3%", "Townhouse", "Asquith station, T1"], ["Waitara 2077", "$790,000", "1", "$1,400,000 (n=1)", "$745,000", "$790,000 (2026)", "+6.0%", "0.0%", "Townhouse", "Waitara station, T1"], ["Mount Colah 2079", "$670,000", "1", "$1,215,000 (n=1)", "$635,000", "$670,000 (2026)", "+5.5%", "0.0%", "Townhouse", "Mount Colah station, T1"], ["Cherrybrook 2126", "$1,550,000", "2", "$1,465,000 (n=2)", "$1,452,500", "$1,580,000 (2025)", "+6.7%", "−1.9%", "Townhouse", "Cherrybrook Metro, M1"], ["Castle Hill 2154", "$990,000", "6", "$1,445,000 (n=6)", "$950,000", "$1,020,000 (2025)", "+4.2%", "−2.9%", "Townhouse", "Castle Hill Metro, M1"], ["Baulkham Hills 2153", "$890,000", "8", "$1,286,875 (n=8)", "$870,000", "$930,000 (2025)", "+2.3%", "−4.3%", "Townhouse", "Bus to Castle Hill Metro / Parramatta"], ["Kellyville 2155", "$827,000", "5", "$1,346,300 (n=5)", "$820,000", "$830,000 (2025)", "+0.9%", "−0.4%", "Townhouse", "Kellyville Metro"], ["Norwest 2153", "$900,000", "4", "$1,418,125 (n=4)", "$970,000", "$977,500 (2025)", "−7.2%", "−7.9%", "Townhouse", "Norwest Metro"], ["Bella Vista 2153", "$1,340,000", "2", "$1,525,000 (n=2)", "$1,115,000", "$1,405,000 (2025)", "+20.2%", "−4.6%", "Townhouse", "Bella Vista Metro, M1"], ["Box Hill 2765", "$1,050,000", "1†", "$1,175,000 (n=1)", "$1,061,991", "$1,140,000 (2025)", "−1.1%", "−7.9%", "Townhouse", "Bus to Rouse Hill / Tallawong Metro"], ["Rouse Hill 2155", "$660,000", "1", "$1,249,000 (n=1)", "$687,350", "$687,350 (2024)", "−4.0%", "−4.0%", "Townhouse", "Rouse Hill Metro, Town Centre"], ["Mosman 2088", "$1,325,000", "1", "$1,400,000 (n=1)", "$1,452,500", "$1,452,500 (2024)", "−8.8%", "−8.8%", "Townhouse", "B-Line bus, Mosman Bay ferry"], ["Dee Why 2099", "$1,015,000", "1", "$1,595,000 (n=1)", "$950,000", "$1,065,000 (2025)", "+6.8%", "−4.7%", "Townhouse", "B-Line bus, beach"], ["Epping 2121", "$830,000", "2", "$1,257,500 (n=2)", "$800,000", "$832,000 (2025)", "+3.8%", "−0.2%", "Townhouse + villa", "Epping station, Metro + T9"], ["Carlingford 2118", "$702,500", "2", "$1,312,500 (n=2)", "$728,000", "$735,000 (2025)", "−3.5%", "−4.4%", "Townhouse", "Parramatta Light Rail, bus"], ["Dundas Valley 2117", "$1,200,000", "5", "$1,350,600 (n=5)", "$1,191,800", "$1,255,000 (2025)", "+0.7%", "−4.4%", "Townhouse", "Bus to Parramatta / Eastwood"], ["Macquarie Park 2113", "$923,000", "2", "$1,392,500 (n=2)", "$935,000", "$935,000 (2024)", "−1.3%", "−1.3%", "Townhouse", "Macquarie Park Metro"], ["Marsfield 2122", "$960,000", "1", "$1,575,000 (n=1)", "$985,900", "$1,000,000 (2025)", "−2.6%", "−4.0%", "Townhouse", "Macquarie University Metro, bus"], ["North Rocks 2151", "$666,000", "1", "$1,325,000 (n=1)", "$648,000", "$666,000 (2025)", "+2.8%", "0.0%", "Townhouse", "Bus to Parramatta / Epping"], ["Ryde 2112", "$720,000", "2", "$1,450,000 (n=2)", "$727,000", "$735,000 (2025)", "−1.0%", "−2.0%", "Townhouse / villa", "Bus, Top Ryde"], ["Pymble 2073", "$948,500", "1", "$1,450,000 (n=1)", "$1,080,000", "$1,080,000 (2024)", "−12.2%", "−12.2%", "Townhouse", "Pymble station, T1"], ["Oatlands 2117", "$1,220,000", "2", "$1,237,500 (n=2)", "$1,100,000", "$1,220,000 (2026)", "+10.9%", "0.0%", "Villa + townhouse", "Bus to Parramatta station"], ["Ermington 2115", "$785,000", "1", "$1,295,000 (n=1)", "$745,000", "$800,000 (2025)", "+5.4%", "−1.9%", "Townhouse", "Bus to Parramatta / Epping"], ["Springwood 2777", "$830,000", "1", "$1,290,000 (n=1)", "$675,000", "$830,000 (2026)", "+23.0%", "0.0%", "Townhouse (5BR)", "Springwood station, Blue Mountains line"], ["Strathfield 2135", "$760,000", "3", "$1,450,000 (n=3)", "$750,000", "$760,000 (2026)", "+1.3%", "0.0%", "Townhouse", "T1/T2/T9"], ["Concord 2137", "$1,495,000", "2", "$1,437,500 (n=2)", "$1,250,000", "$1,495,000 (2026)", "+19.6%", "0.0%", "Townhouse", "Direct train to Strathfield (~10 min)"], ["Homebush 2140", "$670,000", "1", "$1,300,000 (n=1)", "$667,000", "$670,000 (2026)", "+0.4%", "0.0%", "Townhouse", "Train, 1 stop to Strathfield"], ["Lidcombe 2141", "$790,000", "2", "$1,369,500 (n=2)", "$800,000", "$800,000 (2024)", "−1.2%", "−1.2%", "Townhouse", "Direct trains to Strathfield"], ["Pagewood 2035", "$1,100,000", "1 (+1†)", "$1,500,000 (n=1)", "$980,000", "$1,100,000 (2026)", "+12.2%", "0.0%", "Townhouse", "Bus; Eastgardens shops nearby"], ["Maroubra 2035", "$1,100,000", "1", "$1,425,000 (n=1)", "$1,076,000", "$1,185,000 (2025)", "+2.2%", "−7.2%", "Townhouse", "Bus to city; beach"], ["Hillsdale 2036", "— (not in dataset)", "1", "$1,300,000 (n=1)", "—", "—", "—", "—", "Townhouse", "Bus; Eastgardens / Heffron Park"], ["Botany 2019", "$902,500", "3 (+1†)", "$1,408,000 (n=3)", "$900,000", "$917,500 (2025)", "+0.3%", "−1.6%", "Townhouse", "Bus; Mascot station ~10 min"], ["Rosebery 2018", "$870,000", "1", "$1,380,000 (n=1)", "$930,000", "$930,000 (2024)", "−6.5%", "−6.5%", "Townhouse", "Bus; Green Square area"], ["Five Dock 2046", "$1,123,000", "1", "$1,460,000 (n=1)", "$1,120,000", "$1,160,000 (2025)", "+0.3%", "−3.2%", "Townhouse", "Bus; ferry at Drummoyne"], ["Matraville 2036", "$1,075,000", "3", "$1,321,667 (n=3)", "$990,000", "$1,196,000 (2025)", "+8.6%", "−10.1%", "Townhouse", "Bus; no train"], ["Strathfield South 2136", "$730,000", "1", "$1,390,000 (n=1)", "$690,000", "$730,000 (2026)", "+5.8%", "0.0%", "Townhouse (4BR)", "Bus to Strathfield"], ["Enfield 2136", "$820,000", "1", "$1,490,000 (n=1)", "$769,250", "$820,000 (2026)", "+6.6%", "0.0%", "Townhouse", "Bus to Strathfield / Burwood"], ["Ashfield 2131", "$895,000", "1", "$1,325,000 (n=1)", "$847,500", "$895,000 (2026)", "+5.6%", "0.0%", "Townhouse", "Train, 3 stops to Strathfield"], ["Leichhardt 2040", "$1,000,000", "2", "$1,474,500 (n=2)", "$1,000,000", "$1,000,000 (2024)", "0.0%", "0.0%", "Townhouse", "Bus / light rail; Norton St village"], ["Marrickville 2204", "$970,000", "1", "$1,400,000 (n=1)", "$930,000", "$970,000 (2026)", "+4.3%", "0.0%", "Townhouse", "Train / bus; Marrickville Rd"], ["Alexandria 2015", "$892,000", "0 (+1†)", "—", "$930,000", "$1,020,000 (2025)", "−4.1%", "−12.5%", "Townhouse", "Bus; Green Square"], ["Edmondson Park 2174", "$765,000", "9", "$1,311,667 (n=9)", "$723,500", "$765,000 (2026)", "+5.7%", "0.0%", "Townhouse (3–4BR, mostly new)", "Edmondson Park station, T2/T5"], ["Belmore 2192", "$640,000", "2", "$1,320,000 (n=2)", "$637,000", "$640,000 (2026)", "+0.5%", "0.0%", "Townhouse (3BR)", "Belmore station, T8"], ["Condell Park 2200", "$1,057,500", "3 (incl. 1†)", "$1,391,667 (n=3)", "$910,000", "$1,057,500 (2026)", "+16.2%", "0.0%", "Townhouse/villa (4BR)", "Buses to Bankstown station"], ["Padstow 2211", "$1,080,000", "2 (incl. 1†)", "$1,199,995 (n=2)", "$900,000", "$1,080,000 (2026)", "+20.0%", "0.0%", "Townhouse (4BR)", "Padstow station, T8"], ["Casula 2170", "$840,000", "1†", "$1,175,000 (n=1)", "$830,000", "$859,000 (2025)", "+1.2%", "−2.2%", "Terrace/townhouse (4BR)", "Casula station, T2/T5"], ["Moorebank 2170", "$900,000", "1", "$1,230,000 (n=1)", "$740,000", "$950,000 (2025)", "+21.6%", "−5.3%", "Townhouse (5BR)", "No station; nearest Holsworthy / Liverpool"], ["Oran Park 2570", "$641,000", "4", "$1,320,500 (n=4)", "$810,000", "$810,000 (2024)", "−20.9%", "−20.9%", "Townhouse (3–4BR, new)", "No station; bus to Leppington / Campbelltown"], ["Kirrawee 2232", "$900,000", "1", "$1,200,000 (n=1)", "$880,000", "$945,000 (2025)", "+2.3%", "−4.8%", "Townhouse", "Kirrawee station, T4"], ["Miranda 2228", "$846,250", "6", "$1,408,333 (n=6)", "$836,500", "$850,000 (2025)", "+1.2%", "−0.4%", "Townhouse", "Miranda station, T4"], ["Sylvania 2224", "$1,360,000", "3", "$1,466,667 (n=3)", "$1,200,000", "$1,360,000 (2026)", "+13.3%", "0.0%", "Townhouse", "Buses to Miranda / Caringbah"], ["Sylvania Waters 2224", "$998,500", "1", "$1,420,000 (n=1)", "$780,000", "$998,500 (2026)", "+28.0%", "0.0%", "Townhouse", "Buses to Miranda / Caringbah"], ["Woolooware 2230", "$985,000", "3", "$1,466,667 (n=3)", "$987,500", "$987,500 (2024)", "−0.3%", "−0.3%", "Townhouse", "Woolooware station, T4"], ["Gymea 2227", "$1,003,000", "4", "$1,458,625 (n=4)", "$945,000", "$1,068,150 (2025)", "+6.1%", "−6.1%", "Townhouse", "Gymea station, T4"], ["Caringbah 2229", "$970,000", "7", "$1,299,286 (n=7)", "$887,500", "$970,000 (2026)", "+9.3%", "0.0%", "Townhouse/villa", "Caringbah station, T4"], ["Caringbah South 2229", "$1,620,000", "2", "$1,447,500 (n=2)", "$1,800,000", "$1,800,000 (2024)", "−10.0%", "−10.0%", "Villa/townhouse", "Buses to Caringbah station"], ["Oatley 2223", "$1,030,000", "2", "$1,412,500 (n=2)", "$971,500", "$1,125,000 (2025)", "+6.0%", "−8.4%", "Townhouse", "Oatley station, T4"], ["Engadine 2233", "$954,000", "5", "$1,222,500 (n=5)", "$865,000", "$954,000 (2026)", "+10.3%", "0.0%", "Townhouse", "Engadine station, T4"], ["Heathcote 2233", "$970,000", "2", "$1,400,000 (n=2)", "$942,500", "$1,163,000 (2025)", "+2.9%", "−16.6%", "Townhouse", "Heathcote station, T4"], ["Menai 2234", "$1,037,500", "1", "$1,250,000 (n=1)", "$980,000", "$1,160,000 (2025)", "+5.9%", "−10.6%", "Townhouse", "No station; buses"], ["Panania 2213", "$870,000", "6", "$1,319,167 (n=6)", "$956,000", "$956,000 (2024)", "−9.0%", "−9.0%", "Townhouse/villa", "Panania station, T8"], ["Sans Souci 2219", "$1,085,000", "1", "$1,375,000 (n=1)", "$947,500", "$1,165,000 (2025)", "+14.5%", "−6.9%", "Villa", "Buses to Rockdale / Hurstville"], ["Monterey 2217", "$947,750", "1", "$1,500,000 (n=1)", "$841,750", "$947,750 (2026)", "+12.6%", "0.0%", "Villa", "Buses to Rockdale / Kogarah"], ["Peakhurst 2210", "$867,500", "2", "$1,217,500 (n=2)", "$795,000", "$867,500 (2026)", "+9.1%", "0.0%", "Villa/townhouse", "Buses to Hurstville"], ["Beverly Hills 2209", "$813,000", "1", "$1,200,000 (n=1)", "$736,000", "$813,000 (2026)", "+10.5%", "0.0%", "Villa", "Beverly Hills station, T8"], ["Brighton-Le-Sands 2216", "$895,000", "1", "$1,499,000 (n=1)", "$803,000", "$895,000 (2026)", "+11.5%", "0.0%", "Townhouse", "Buses"], ["South Hurstville 2221", "$830,000", "1", "$1,280,000 (n=1)", "$820,000", "$856,000 (2025)", "+1.2%", "−3.0%", "Townhouse", "Buses"]], "t3watch": [["Punchbowl 2196", "$1,472,500*", "2", "$1,700,000 (n=2)", "0.0%", "Cheapest medians in the group; band buys only large 5BR homes."], ["Bass Hill 2197", "$1,480,000", "3", "$1,758,000 (n=3)", "0.0%", "Big 5–6BR homes; bus-only."], ["Georges Hall 2198", "$1,485,000", "1", "$1,800,000 (n=1)", "−0.7%", "One uncertain match (price conflict $1.8M vs $1.9–2.09M); river setting."], ["Lakemba 2195", "$1,487,500", "4", "$1,836,000 (n=4)", "−0.8%", "Large multi-generational homes; Metro coming."], ["Condell Park 2200", "$1,538,800", "4", "$1,954,000 (n=4)", "−3.8%", "Very large homes (up to 9BR, 1,296m²); two at the $2.0M ceiling; bus-only."], ["East Hills 2213", "$1,590,000", "1", "$2,000,000 (n=1)", "0.0%", "One match exactly on the $2.0M ceiling; East Hills Boys/Girls in-suburb."], ["Panania 2213", "$1,591,250", "5", "$1,844,000 (n=5)", "−2.7%", "Solid mid-band family homes on 345–766m²; T8 station; river access."], ["Bankstown 2200", "$1,605,000", "3", "$1,767,000 (n=3)", "0.0%", "Best jobs/TAFE/transport hub in the south-west; big-block 6BR homes."], ["Revesby 2212", "$1,614,000", "3", "$1,778,000 (n=3)", "−0.4%", "Big blocks (923–1,012m²) at a mid-band price; T8 station."], ["Wiley Park 2195", "$1,627,500", "1", "$2,000,000 (n=1)", "0.0%", "One 7BR at exactly $2.0M; fastest riser in the region (+24.0% since 2024)."], ["Roselands 2196", "$1,637,000", "5", "$1,781,000 (n=5)", "0.0%", "Good mid-band depth (5) at a below-median average; bus-only."], ["Belmore 2192", "$1,770,000", "5", "$1,895,000 (n=5)", "0.0%", "Median in band; station + Metro; near the top of the band on average."], ["Picnic Point 2213", "$1,725,000", "7", "$1,870,000 (n=7)", "−4.2%", "Most scenic in the group — riverfront streets, 7 matches; bus-only."], ["Belfield 2191", "$2,130,000", "0", "—", "0.0%", "Median above the band; only duplex/bottom stock in range."], ["Earlwood 2206", "$2,050,000", "7", "$1,832,000 (n=7)", "−2.7%", "Band buys the cheapest 3BR stock; median down 2.7% since 2024."], ["Canterbury 2193", "$1,847,500", "3", "$1,817,000 (n=3)", "−6.7%", "Best bargain signal in its region — but small blocks (240–385m²)."], ["Greenacre 2190", "$1,531,000", "7", "$1,856,000 (n=7)", "−4.3%", "Good depth (7) but the band buys the top end; bus-only."], ["Milperra 2214", "$1,527,500", "0", "—", "0.0%", "No verified match; Riverlands house-and-land packages only (from $1,499,900)."], ["Riverwood 2210", "$1,460,000", "1†", "$1,700,000 (n=1)", "0.0%", "First verified in-band match here — but the two regional checks disagreed (see caveats)."], ["Moorebank 2170", "$1,500,000", "3", "$1,848,000 (n=3)", "0.0%", "Band buys the top end; Moorebank High in-suburb; river frontage."], ["St Johns Park 2176", "$1,500,000", "0", "—", "0.0%", "Whole suburb below the band; nearest listing $50 short of the floor."], ["Cabramatta West 2166", "$1,465,000", "6", "$1,798,000 (n=6)", "0.0%", "Large multi-generational homes + granny-flat stock; median +12.7% since 2024."], ["Bossley Park 2176", "$1,456,000", "3", "$1,783,000 (n=3)", "0.0%", "Thin and fragile — 2 of 3 are passed auctions, status unconfirmed; bus-only."], ["Edensor Park 2176", "$1,485,000", "3", "$1,873,000 (n=3)", "0.0%", "Quiet pocket, 3 matches, bus-only, average high in the band."], ["Abbotsbury 2176", "$1,810,000", "6", "$1,858,000 (n=6)", "0.0%", "Only Fairfield-area suburb with median in band; big quiet blocks (600–850m²)."], ["Camden Park 2570", "$1,570,000", "4", "$1,761,000 (n=4)", "−3.4%", "Cheapest average in the south-west/Camden group; big modern estate homes (707–1,011m²)."], ["Bringelly 2556", "$2,000,000", "1", "$1,824,000 (n=1)", "artefact", "New-estate suburb; dataset medians meaningless (acreage sales skew every year)."], ["Glenbrook 2773", "$1,670,000", "4", "$1,818,000 (n=4)", "−3.2%", "Only Blue Mountains-edge option with a station and village feel; ~1.5–2h to Strathfield."], ["Narwee 2209", "$1,545,000", "0", "—", "−6.0%", "Best was $1,587,000, below the floor; quiet family suburb, T8 station."], ["Banksia 2216", "$1,640,000", "2", "$1,890,000 (n=2)", "−6.6%", "Two in band (a 3BR semi at the $2.0M ceiling + a 4BR at $1.78M); T4 station."], ["Turrella 2205", "$1,645,000", "2", "$1,825,000 (n=2)", "−7.4%", "Small quiet pocket; T4 access is the selling point, almost no amenity of its own."], ["Peakhurst 2210", "$1,695,000", "5", "$1,760,000 (n=5)", "−0.3%", "Best value on land in St George (538–904m²), cheapest deep-suburb average; no train."], ["Lugarno 2210", "$1,753,750", "4", "$1,731,250 (n=4)", "−5.5%", "Second-cheapest average in the region; quiet riverside pocket, no train."], ["Arncliffe 2205", "$1,755,000", "1", "$1,850,000 (n=1)", "−6.6%", "One 6BR at $1.85M; T4 access excellent; thin depth."], ["Bexley 2207", "$1,765,833", "2", "$1,837,500 (n=2)", "−4.0%", "5–6BR homes; Sydney Technical High in-suburb; no train; true count may be higher."], ["South Hurstville 2221", "$1,798,000", "3", "$1,850,000 (n=3)", "−16.4%", "Second-deepest discount in the region — but only ~5 houses live in total."], ["Mortdale 2223", "$1,821,500", "2", "$1,725,000 (n=2)", "0.0%", "Cheapest average in St George; T8 station; band buys the bottom of this market."], ["Carlton 2218", "$1,882,500", "2", "$1,799,500 (n=2)", "0.0%", "Entry-level stock in a peak suburb; T4 station; Blakehurst High close."], ["Bexley North 2207", "$1,950,000", "6", "$1,970,000 (n=6)", "0.0%", "Deepest stock in St George (6) but priciest average — band buys at the top here."], ["Rockdale 2216", "$1,810,000", "2", "$1,865,000 (n=2)", "−2.2%", "Both matches are borderline edge cases (one on a 125m² block); T4 + shops strong."], ["Brighton-Le-Sands 2216", "$2,113,000", "2", "$1,843,750 (n=2)", "0.0%", "Beachside lifestyle; band buys the smallest/oldest stock; no train."], ["Sans Souci 2219", "$2,060,000", "0", "—", "−24.5% artefact", "−24.5% is a thin-data artefact; best was $1,699,000, $1,000 below the floor."], ["Engadine 2233", "$1,550,000", "1", "$1,750,000 (n=1)", "0.0%", "One 5BR semi at $1.75M (auction Thu 17 Dec 19:30); Engadine High local; T4."], ["Woronora Heights 2233", "$1,563,750", "3", "$1,905,000 (n=3)", "−9.5%", "5–6BR homes; price conflict on one listing ($1.88M vs $2.15M–$2.25M); no train."], ["Sutherland 2232", "$1,600,500", "2", "$1,757,500 (n=2)", "−4.7%", "Shire's transport hub + TAFE; both genuine buys on 642–769m²."], ["Kareela 2232", "$1,630,000", "4", "$1,850,000 (n=4)", "−7.1%", "4 matches in a suburb with only ~5–9 properties live; golf-course-adjacent; no train."], ["Loftus 2232", "$1,652,500", "0", "—", "0.0%", "Only 1–2 houses live; TAFE NSW Loftus campus in-suburb."], ["Bangor 2234", "$1,670,000", "2", "$1,812,500 (n=2)", "−0.6%", "4–6BR homes on 742m²+; only 4 houses live; no train."], ["Menai 2234", "$1,700,000", "2", "$1,900,000 (n=2)", "−1.2%", "4–5BR homes; Menai High local; Menai Marketplace; no train."], ["Grays Point 2232", "$1,740,000", "1", "$1,950,000 (n=1)", "−8.1%", "One 4BR on a big 950m² block at $1.9M–$2.0M; bush/waterfront fringe; no train."], ["Jannali 2226", "$1,740,000", "3", "$1,783,333 (n=3)", "0.0%", "T4 station + Jannali High; good all-rounder; several no-price houses may hide more."], ["Barden Ridge 2234", "$1,800,000", "3", "$1,816,667 (n=3)", "−0.1%", "4–6BR homes; one match is a 6BR on 11.33ha (rural holding, flag it)."], ["Bonnet Bay 2226", "$1,810,000", "0", "—", "0.0%", "Only 3 houses live, all outside the band."], ["Oyster Bay 2226", "$1,912,500", "3", "$1,754,167 (n=3)", "−0.4%", "Cheapest average of any suburb with a median above $1.9M; waterfront; no train."], ["Illawong 2234", "$1,930,000", "4", "$1,760,000 (n=4)", "−0.4%", "Good land value (633–1,480m², incl. a 3BR waterfront house); no train; several need agent confirmation."], ["Gymea 2227", "$1,985,000", "4", "$1,935,625 (n=4)", "0.0%", "All matches at the top of the band; Gymea Technology High local; T4 station."], ["Gymea Bay 2227", "$2,027,500", "4", "$1,896,250 (n=4)", "−2.5%", "Waterfront suburb; band buys the smallest houses; no train."], ["Sylvania 2224", "$2,045,000", "5", "$1,800,000 (n=5)", "0.0%", "Cheapest average of the high-median suburbs; Sylvania High local; no train."], ["Caringbah 2229", "$2,145,000", "6", "$1,916,667 (n=6)", "0.0%", "Caringbah High (selective) in-suburb; T4 station; band buys semis and the smallest houses."], ["Alfords Point 2234", "$2,180,000", "3", "$1,800,000 (n=3)", "0.0%", "3 matches in a suburb with only 4 properties live; median +19.6% since 2024, the biggest rise in the region."], ["Berala 2141", "$1,450,000", "4", "$1,852,000 (n=4)", "−6.8%", "Band buys the top of Berala — big blocks (540–696m²); Berala station (T2) direct to Strathfield."], ["Old Toongabbie 2146", "$1,451,250", "0", "—", "0.0%", "Whole suburb below the band; flood-risk flag on the suburb profile."], ["Constitution Hill 2145", "$1,460,000", "0", "—", "−9.9%", "One unconfirmed house at $1.85M–$2.0M (beds not shown); Westmead hospital precinct ~3.5 km."], ["Greystanes 2145", "$1,470,000", "3", "$1,783,333 (n=3)", "−0.4%", "Solid 4–6BR family houses; +12.9% since 2024; bus to Merrylands/Pendle Hill."], ["Wentworthville 2145", "$1,500,000", "2", "$1,847,500 (n=2)", "−0.1%", "Two matches are the suburb's biggest blocks (926–1,011m²); T1/T2 station."], ["Kings Langley 2147", "$1,515,000", "1", "$1,715,000 (n=1)", "−4.4%", "One 5BR on 784m²; only 14 houses for sale in the whole suburb."], ["The Ponds 2769", "$1,520,000", "4", "$1,771,250 (n=4)", "−5.9%", "New-build 4–5BR houses; small blocks (413–464m²); The Ponds High in-suburb."], ["Stanhope Gardens 2768", "$1,550,000", "3", "$1,796,333 (n=3)", "−1.6%", "Neat mid-range Hills stock; bus to Kellyville Metro."], ["Auburn 2144", "$1,580,000", "6", "$1,820,667 (n=6)", "0.0%", "Deep stock, 5–7BR houses; station + TAFE — best jobs access in the west."], ["Kellyville Ridge 2155", "$1,580,000", "6", "$1,869,158 (n=6)", "−0.6%", "Newer Hills stock; highest average asking in the west batch — band buys the top here."], ["Parramatta 2150", "$1,582,500", "1", "$1,950,000 (n=1)", "−9.6%", "One 3BR on 947m² near the CBD; only 14 houses for sale in the whole suburb."], ["Glenwood 2768", "$1,613,000", "1", "$1,700,000 (n=1)", "−5.1%", "One match exactly on the band floor; Glenwood High in-suburb."], ["Silverwater 2128", "$1,635,000", "3", "$1,816,667 (n=3)", "−0.5%", "Median +6.3% since 2024, only −0.5% off its 2025 peak; thin data (14 sales in 2026); industrial fringe."], ["Winston Hills 2153", "$1,650,000", "2", "$1,745,000 (n=2)", "−3.1%", "Band is the top slice of a solid family suburb; several near-band guides need a live check."], ["Northmead 2152", "$1,665,000", "4", "$1,766,250 (n=4)", "−5.4%", "4–6BR houses from $1.7M, close to Parramatta without Parramatta prices."], ["Mulgoa 2745", "$1,675,000", "0", "—", "−8.0%", "Either below the band or $3M+ acreage; rural, bus-only."], ["Dundas 2117", "$1,687,500", "0", "—", "−6.8%", "No verified stock in Dundas proper — check Dundas Valley instead."], ["North Kellyville 2155", "$1,740,000", "7", "$1,820,000 (n=7)", "−4.8%", "Joint-deepest in the west (7); newest houses, small blocks (360–554m²), long commute."], ["Dundas Valley 2117", "$1,820,000", "6", "$1,804,167 (n=6)", "−0.3%", "Band sits right at the suburb median — expect competition."], ["Beaumont Hills 2155", "$1,825,000", "4", "$1,841,875 (n=4)", "−4.1%", "Solid mid-Hills stock with big blocks (up to 841m²)."], ["North Rocks 2151", "$1,830,000", "5", "$1,785,000 (n=5)", "−6.0%", "Big-block (700–900m²) 3–6BR houses; thin stock (only 7 houses for sale)."], ["Rydalmere 2116", "$1,842,500", "5", "$1,832,000 (n=5)", "−5.0%", "Mix of houses and semis at the median; ferry wharf; check semi vs house on any shortlist address."], ["Kellyville 2155", "$1,850,000", "2", "$1,837,500 (n=2)", "−4.0%", "Only 2 verified, but a long unconfirmed list suggests deeper stock — live re-check needed."], ["Pitt Town 2756", "$1,850,000", "4", "$1,827,500 (n=4)", "−6.6%", "Big blocks (650–827m²); semi-rural, long way from Strathfield."], ["Ermington 2115", "$1,925,000", "5", "$1,828,000 (n=5)", "−1.3%", "Band just below the median; long unconfirmed list suggests deeper stock."], ["Telopea 2117", "$1,940,000", "2", "$1,775,000 (n=2)", "0.0%", "Only suburb in the west with light rail to Parramatta/Carlingford."], ["Norwest 2153", "$2,008,888", "1", "$1,825,000 (n=1)", "−4.1%", "Mostly new house-and-land and apartments; one verified established house."], ["Londonderry 2753", "$2,015,000", "1", "$1,845,000 (n=1)", "−4.0%", "One 4BR on 6,595m² — rural living, not a family-commute suburb."], ["Berowra Heights 2082", "$1,550,000", "3", "$1,753,333 (n=3)", "−6.1%", "Best \"house for the money\" on land (764–1,359m²); bus-only to Berowra station."], ["Mount Colah 2079", "$1,670,000", "0", "—", "−1.6%", "Normal 3BR market $1.28–1.65M, below band; T1 station."], ["Berowra 2081", "$1,680,000", "1", "$1,750,000 (n=1)", "0.0%", "One 3BR on 1,245m², a short walk to Berowra station (T1)."], ["Hornsby Heights 2077", "$1,700,000", "1", "$1,725,000 (n=1)", "−6.6%", "One 3BR on 739m²; bus-only; a 5BR on 1,530m² is now Contact Agent — verify."], ["Thornleigh 2120", "$1,829,000", "2 (both prov.)", "$1,825,000 (n=2)", "−3.1%", "Solid station suburb, but both matches are passed auctions — nothing firm."], ["Westleigh 2120", "$1,975,000", "2", "$1,925,000 (n=2)", "−0.8%", "Dearest average in the north; band buys the top end at peak."], ["Pennant Hills 2120", "$2,013,500", "0", "—", "−9.5%", "Discount in the median, not in buyable stock; one Contact Agent house to check."], ["Normanhurst 2076", "$1,847,000", "3 (all prov.)", "$1,789,167 (n=3)", "−8.6%", "Lovely suburb, genuine discount signal, but all three matches are passed auctions."], ["Asquith 2077", "$1,880,000", "0", "—", "−3.6%", "Best local school pair (Asquith Boys/Girls) — but nothing to buy."], ["North Narrabeen 2101", "$2,150,000", "0", "—", "−0.7%", "Beach lifestyle; normal house market above the band; no train."], ["Castle Hill 2154", "$2,450,000", "2", "$1,768,750 (n=2)", "−3.0%", "Metro + Castle Towers; band barely reaches Castle Hill — watchlist."], ["Glenhaven 2156", "$2,300,000", "1 (borderline)", "$2,025,000 (n=1)", "−15.4%", "Deepest discount in the north — but only one borderline match, midpoint above the band."], ["Dural 2158", "$2,387,500", "2", "$1,850,000 (n=2)", "−5.0%", "Two genuine in-band houses; median $2,387,500, −5.0% off its 2025 peak; semi-rural, car-dependent, longest trip in the group."], ["Leichhardt 2040", "$2,110,000", "2", "$1,862,500 (n=2)", "−4.5%", "Norton Street food strip; light rail; both matches small land (156–197m²), no parking."], ["Mascot 2020", "$1,950,000", "1", "$1,790,000 (n=1)", "−1.0%", "3BR cottage on 339m² with 1 car space, \"Price Reduced\"; price conflict on the page ($1.79M vs $1.7M)."], ["Petersham 2049", "$2,070,000", "1", "$1,900,000 (n=1)", "−7.2%", "One match at the top of the band, off-market only; Fort Street High nearby."], ["Chippendale 2008", "$1,825,000", "1", "$1,950,000 (n=1)", "−10.9%", "Deepest inner discount, one terrace on 113m²; walk to UTS/USyd — best uni access."], ["Newtown 2042", "$1,800,000", "1", "$1,800,000 (n=1)", "−7.7%", "3BR terrace on 108m², no parking; Newtown Performing Arts (selective) in-suburb; ~30–40 min to Strathfield."], ["Erskineville 2043", "$1,922,500", "1", "$1,779,000 (n=1)", "−0.9%", "One terrace; village feel; Erskineville station (T3)."], ["Redfern 2016", "$2,105,888", "1 (prov.)", "$1,700,000 (n=1)", "−2.1%", "Provisional — guide cut 3 Dec to $1.7M, auction date unconfirmed; best rail in Sydney."], ["Waterloo 2017", "$1,647,500", "0", "—", "−8.5%", "Only 1 house for sale — a 3BR terrace on 94m², auction with no guide."], ["Ultimo 2007", "$1,700,000", "0", "—", "−4.5%", "Only 3BR terrace went to auction 12 Dec; 2024 median is null (only 3 house sales in 2024), so no 2024→2026 change can be shown; thin data (14 house sales in 2026)."], ["Rosebery 2018", "$2,120,000", "0", "—", "−15.7%", "Deepest inner discount — but only 1–4 houses for sale in total; the one in-band house went to auction 21 Nov."], ["Camperdown 2050", "$2,137,500", "0", "—", "−0.6%", "Only 1 house for sale — a 3BR terrace on 88m² at $1.6M, below the band."], ["Alexandria 2015", "$2,190,000", "0", "—", "−3.9%", "Only 2–3 houses for sale; in-band ones are stale (Feb/Apr) or above the band."], ["Botany 2019", "$2,040,000", "0", "—", "−5.6%", "Two passed-auction candidates need an agent check (3BR on 556m², guide $1.75–1.85M; 3BR on 360m², guide $1,795,000)."], ["Tempe 2044", "$1,805,000", "0", "—", "0.0%", "REA shows 0 houses for sale in-suburb; only live house has no shown price."], ["Ashfield 2131", "$2,180,000", "0", "—", "−4.2%", "8 houses for sale but nothing verifiable in band; closest zero-match suburb to Strathfield (~15 min drive) — watchlist."], ["Hurstville 2220", "$2,144,500", "1", "$1,900,000 (n=1)", "−1.2%", "The only match in the inner region on real family land (524m², 2 parking); best jobs/transport package in the region (T4+T8, Westfield, TAFE, hospital)."]]};
+var MEDIAN_LABEL = ["2026 单位中位数","2026 单位中位数","2026 house 中位数"];
+var COUNT_LABEL = ["符合在售","符合在售","符合在售"];
+
+function fmt(n){ return n==null ? "—" : "$" + n.toLocaleString("en-AU"); }
+function fmtShort(n){
+  if(n==null) return "—";
+  if(n>=1000000) return "$" + (n/1000000).toFixed(n%1000000===0?0:2).replace(/0+$/,"").replace(/\.$/,"") + "M";
+  return "$" + Math.round(n/1000) + "k";
+}
+function pctFmt(v){ return v==null ? "—" : (v>0?"+":"") + v.toFixed(1).replace("-","−") + "%"; }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+function sparkline(d){
+  var pts = [];
+  if(d.m2024) pts.push({y:2024, v:d.m2024});
+  if(d.peak && d.peak_year && d.peak_year!==2024 && d.peak_year!==2026) pts.push({y:d.peak_year, v:d.peak});
+  if(d.median) pts.push({y:2026, v:d.median});
+  if(pts.length<2) return "";
+  var W=150,H=52,P=7;
+  var vals=pts.map(function(p){return p.v;});
+  var min=Math.min.apply(null,vals), max=Math.max.apply(null,vals);
+  if(max===min){ max=min+1; }
+  var x=function(i){ return P + i*(W-2*P)/(pts.length-1); };
+  var y=function(v){ return H-P - (v-min)/(max-min)*(H-2*P); };
+  var line=pts.map(function(p,i){ return x(i).toFixed(1)+","+y(p.v).toFixed(1); }).join(" ");
+  var down = d.offpeak!=null && d.offpeak<=-3;
+  var color = down ? "var(--bargain)" : "var(--accent)";
+  var dots=pts.map(function(p,i){
+    return '<circle cx="'+x(i).toFixed(1)+'" cy="'+y(p.v).toFixed(1)+'" r="3.2" fill="'+color+'"><title>'+p.y+" "+fmt(p.v)+"</title></circle>";
+  }).join("");
+  return '<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="2024–2026 年走势：'+
+    pts.map(function(p){return p.y+"年 "+fmt(p.v);}).join("，")+'">'+
+    '<polyline points="'+line+'" fill="none" stroke="'+color+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'+dots+"</svg>";
+}
+
+function trendText(d){
+  var parts=[];
+  if(d.m2024) parts.push("2024 年 <b>"+fmt(d.m2024)+"</b>");
+  if(d.peak) parts.push("高点 <b>"+fmt(d.peak)+"</b>（"+d.peak_year+" 年）");
+  if(d.median) parts.push("2026 年 <b>"+fmt(d.median)+"</b>");
+  var s=parts.join(" → ");
+  if(d.change!=null) s+="；2024→2026 <b>"+pctFmt(d.change)+"</b>";
+  if(d.offpeak!=null){
+    s+= d.offpeak===0 ? "；<b>正在 2024–2026 高位</b>" : "；离高点 <b>"+pctFmt(d.offpeak)+"</b>";
+  }
+  return s;
+}
+
+function isLowRise(t){ return /low-rise/i.test(t||"") && !/high-rise towers|mostly mid\/high|mostly high/i.test(t||""); }
+
+function cardHTML(d, tabIdx){
+  var offCls = (d.offpeak!=null && d.offpeak<=-3) ? "offpeak-neg" : (d.offpeak===0 ? "offpeak-zero" : "");
+  var offVal = d.offpeak==null ? "—" : (d.offpeak===0 ? "0% 高位" : pctFmt(d.offpeak));
+  var chips="";
+  if(d.type) chips += '<span class="tag-chip'+(isLowRise(d.type)?" lowrise":"")+'">'+esc(d.type)+"</span>";
+  if(d.transport) chips += '<span class="tag-chip">'+esc(d.transport)+"</span>";
+  var html = '<article class="card'+(d.rank<=3?" top3":"")+'">'
+    + '<div class="card-head"><div class="rank">'+d.rank+"</div><div>"
+    + "<h3>"+esc(d.name)+'<span class="pc">'+esc(d.pc)+"</span></h3>"
+    + '<p class="tagline">'+esc(d.tag)+"</p></div></div>"
+    + '<div class="metrics">'
+    + '<div class="metric"><div class="m-label">'+COUNT_LABEL[tabIdx]+'</div><div class="m-value num">'+esc(d.count_raw)+' 套</div></div>'
+    + '<div class="metric"><div class="m-label">平均要价</div><div class="m-value num">'+fmt(d.avg)+'</div><div class="m-sub">n='+d.n+" 套</div></div>"
+    + '<div class="metric"><div class="m-label">'+MEDIAN_LABEL[tabIdx]+'</div><div class="m-value num">'+fmt(d.median)+"</div></div>"
+    + '<div class="metric"><div class="m-label">离高点</div><div class="m-value num '+offCls+'">'+offVal+'</div><div class="m-sub">2024→2026 '+pctFmt(d.change)+"</div></div>"
+    + "</div>"
+    + '<div class="trend">'+sparkline(d)+'<div class="t-text">2024–2026 走势：'+trendText(d)+"</div></div>"
+    + (chips ? '<div class="chips">'+chips+"</div>" : "")
+    + '<p><span class="p-label">价值判断：</span>'+esc(d.verdict)+"</p>"
+    + (d.schools ? '<p><span class="p-label">学校 / 生活：</span>'+esc(d.schools)+"</p>" : "")
+    + (d.caveat ? '<div class="caveat"><span class="p-label">注意：</span>'+esc(d.caveat)+"</div>" : "")
+    + "</article>";
+  return html;
+}
+
+var SORTS = {
+  rank: function(a,b){ return a.rank-b.rank; },
+  offpeak: function(a,b){ return (a.offpeak==null?99:a.offpeak)-(b.offpeak==null?99:b.offpeak) || a.rank-b.rank; },
+  avg: function(a,b){ return (a.avg||1e12)-(b.avg||1e12) || a.rank-b.rank; },
+  count: function(a,b){ return b.count-a.count || a.rank-b.rank; }
+};
+var TAB_DATA=[DATA.t1, DATA.t2, DATA.t3];
+
+function renderCards(tabIdx, sortKey){
+  var rows=TAB_DATA[tabIdx].slice().sort(SORTS[sortKey]||SORTS.rank);
+  document.getElementById("cards-"+tabIdx).innerHTML =
+    rows.map(function(d){ return cardHTML(d, tabIdx); }).join("");
+}
+for(var i=0;i<3;i++) renderCards(i,"rank");
+
+document.querySelectorAll("[data-controls]").forEach(function(bar){
+  var tabIdx=+bar.getAttribute("data-controls");
+  bar.querySelectorAll(".chip").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      bar.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+      chip.setAttribute("aria-pressed","true");
+      renderCards(tabIdx, chip.getAttribute("data-sort"));
+    });
+  });
+});
+
+/* tables */
+function renderTable(id, headers, rows, verdictCol){
+  var thead="<thead><tr>"+headers.map(function(h){ return "<th>"+esc(h)+"</th>"; }).join("")+"</tr></thead>";
+  var tbody="<tbody>"+rows.map(function(r){
+    return "<tr>"+r.map(function(c,j){
+      var cls = (j===verdictCol) ? ' class="verdict-cell"' : "";
+      return "<td"+cls+' data-label="'+esc(headers[j])+'">'+esc(c)+"</td>";
+    }).join("")+"</tr>";
+  }).join("")+"</tbody>";
+  document.getElementById(id).innerHTML=thead+tbody;
+}
+renderTable("table-t2full",
+  ["区","2026 单位中位数","符合套数","平均要价 (n)","2024 中位数","高点（年）","2024→2026","离高点","类型","交通"],
+  DATA.t2full, -1);
+renderTable("table-t3watch",
+  ["区","2026 house 中位数","符合套数","平均要价 (n)","离高点","点评"],
+  DATA.t3watch, 5);
+
+/* tabs */
+function selectTab(idx, scroll){
+  for(var i=0;i<3;i++){
+    document.getElementById("tab-"+i).setAttribute("aria-selected", i===idx ? "true" : "false");
+    document.getElementById("panel-"+i).hidden = i!==idx;
+  }
+  if(scroll){
+    var bar=document.querySelector(".tabbar");
+    window.scrollTo({top: bar.offsetTop, behavior:"smooth"});
+  }
+}
+for(var j=0;j<3;j++){
+  (function(idx){
+    document.getElementById("tab-"+idx).addEventListener("click", function(){ selectTab(idx,false); });
+  })(j);
+}
+document.querySelectorAll("[data-goto]").forEach(function(btn){
+  btn.addEventListener("click", function(){ selectTab(+btn.getAttribute("data-goto"), true); });
+});
+</script>
+</body>
+</html>
